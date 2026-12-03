@@ -1,10 +1,32 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
-import { reviewEmail, reviews } from '../content';
+import { reviewEmail } from '../content';
+
+type Review = { name: string; relationship: string; message: string };
+
+function isReview(value: unknown): value is Review {
+    if (typeof value !== 'object' || value === null) return false;
+    const item = value as Record<string, unknown>;
+    return ['name', 'relationship', 'message'].every(key => typeof item[key] === 'string');
+}
 
 export function Testimonials() {
     const [paused, setPaused] = useState(false);
+    const [reviews, setReviews] = useState<Review[]>([]);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        fetch('./reviews.json', { signal: controller.signal, cache: 'no-cache' })
+            .then(response => response.ok ? response.json() : [])
+            .then((data: unknown) => {
+                if (!controller.signal.aborted && Array.isArray(data)) {
+                    setReviews(data.filter(isReview));
+                }
+            })
+            .catch(() => { /* Leave the section hidden if review data is unavailable. */ });
+        return () => controller.abort();
+    }, []);
     if (!reviews.length) return null;
 
     const scrolling = reviews.length > 1;
