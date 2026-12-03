@@ -37,6 +37,30 @@ export const projects = [
         status: 'Live web app',
         note: '',
     },
+    {
+        id: 'woahtur',
+        title: 'WoahTur',
+        category: 'Water refilling station management',
+        description: 'A water refilling station system for managing customer orders, deliveries, cash-on-delivery payments, and station operations. Currently developing and refining the MVP.',
+        stack: ['Laravel', 'PHP', 'Tailwind CSS', 'JavaScript'],
+        image: './images/woahtur-cover.svg',
+        imageAlt: 'Illustrated water droplet and ripple cover for WoahTur',
+        url: '',
+        status: 'Ongoing project',
+        note: '',
+    },
+    {
+        id: 'ritz-capstone-hub',
+        title: 'Ritz Capstone Hub',
+        category: 'Capstone advisory management',
+        description: 'A centralized advisory portal for managing capstone groups, tasks, milestones, Gantt timelines, advisory sessions, and payments, with a private, group-aware AI assistant.',
+        stack: ['React', 'TypeScript', 'Firebase', 'Gemini'],
+        image: './images/capstone-hub-cover.svg',
+        imageAlt: 'Illustrated project timeline and progress tracking cover for Ritz Capstone Hub',
+        url: '',
+        status: 'Restricted access',
+        note: '',
+    },
 ];
 
 export const skills = [
