@@ -7,7 +7,6 @@ import useTheme from '../hooks/useTheme';
 const links = [
     { id: 'about', label: 'About' },
     { id: 'work', label: 'Work' },
-    { id: 'expertise', label: 'Expertise' },
     { id: 'experience', label: 'Experience' },
     { id: 'contact', label: 'Contact' },
 ];

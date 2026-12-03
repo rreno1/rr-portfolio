@@ -3,7 +3,6 @@ import Footer from './components/Footer';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Projects from './sections/Projects';
-import Skills from './sections/Skills';
 import Experience from './sections/Experience';
 import Credentials from './sections/Credentials';
 import Contact from './sections/Contact';
@@ -20,7 +19,6 @@ export default function App() {
                 <Hero />
                 <About />
                 <Projects />
-                <Skills />
                 <Experience />
                 <Credentials />
                 <Contact />
