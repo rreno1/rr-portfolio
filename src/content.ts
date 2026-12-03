@@ -8,7 +8,7 @@ export const profile = {
   email: '',
   photoUrl: '',
   intro: 'Based in Leyte, Philippines. I build software and help people make better use of technology.',
-  about: 'I’m a BS Information Technology graduate with experience in software development, IT support and teaching. I enjoy turning ideas into useful systems and helping people work with technology.'
+  about: 'I’m a BS Information Technology graduate with experience in software development, IT support and teaching. AI is a major part of how I develop software. It helps me turn requirements into working systems faster, explore solutions and debug problems, while I guide the system design and implementation.'
 };
 export const projects = [{
   id: 'peso',
@@ -26,7 +26,7 @@ export const skills = [
   {title:'Systems development',description:'Building maintainable web applications from database design through interface implementation.',items:['Laravel','PHP','React','TypeScript','HTML & CSS']},
   {title:'IT infrastructure',description:'Configuring and troubleshooting workstations, operating systems and virtual environments.',items:['Windows','Windows Server','Virtualization','IT support']},
   {title:'Networking',description:'Supporting connected devices, local networks and shared resources.',items:['TCP/IP','LAN','DNS & DHCP','File & printer sharing']},
-  {title:'Data & automation',description:'Designing relational data and using AI-assisted workflows to plan, implement and test solutions.',items:['MySQL','SQL','AI-assisted development','n8n']}
+  {title:'Data & automation',description:'Designing relational data and using AI-assisted workflows to plan, implement and test solutions.',items:['MySQL','SQL','AI-assisted development & testing','n8n']}
 ];
 export const experience = [
   {title:'IT Instructor',organization:'MLG College of Learning Inc.',period:'Jun – Nov 2026',description:'Taught computing, computer systems servicing, media literacy and graphic design.'},
