@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useReducedMotion } from 'motion/react';
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
 import { reviewEmail } from '../content';
@@ -14,6 +15,10 @@ function isReview(value: unknown): value is Review {
 export function Testimonials() {
     const [paused, setPaused] = useState(false);
     const [reviews, setReviews] = useState<Review[]>([]);
+    const reviewWindow = useRef<HTMLDivElement>(null);
+    const reducedMotion = useReducedMotion();
+    const scrolling = reviews.length > 1;
+    const copies = scrolling ? Math.ceil(4 / reviews.length) : 1;
 
     useEffect(() => {
         const controller = new AbortController();
@@ -27,14 +32,66 @@ export function Testimonials() {
             .catch(() => { /* Leave the section hidden if review data is unavailable. */ });
         return () => controller.abort();
     }, []);
-    if (!reviews.length) return null;
+    useEffect(() => {
+        const viewport = reviewWindow.current;
+        if (!viewport || !scrolling || paused || reducedMotion) return;
 
-    const scrolling = reviews.length > 1;
-    const copies = scrolling ? Math.ceil(4 / reviews.length) : 1;
+        let frame = 0;
+        let lastTime = 0;
+        let position = viewport.scrollLeft;
+        let lastWritten = position;
+        let manualUntil = 0;
+        let pointerActive = false;
+        const startInteraction = () => { pointerActive = true; };
+        const endInteraction = () => { pointerActive = false; };
+
+        function advance(now: number) {
+            const elapsed = lastTime ? Math.min(now - lastTime, 50) : 0;
+            lastTime = now;
+            const actual = viewport!.scrollLeft;
+            // Let native swipe, scrollbar and trackpad movement take precedence.
+            if (Math.abs(actual - lastWritten) > 0.5) {
+                position = actual;
+                lastWritten = actual;
+                manualUntil = now + 180;
+            }
+            if (!pointerActive && now >= manualUntil) {
+                const track = viewport!.firstElementChild;
+                const first = track?.children[0];
+                const repeat = track?.children[copies];
+                const loopWidth = first && repeat
+                    ? repeat.getBoundingClientRect().left - first.getBoundingClientRect().left
+                    : 0;
+                if (loopWidth > 0 && viewport!.scrollWidth - viewport!.clientWidth >= loopWidth) {
+                    position = (position + elapsed * loopWidth / 65000) % loopWidth;
+                    viewport!.scrollLeft = position;
+                    lastWritten = viewport!.scrollLeft;
+                }
+            }
+            frame = requestAnimationFrame(advance);
+        }
+
+        viewport.addEventListener('pointerdown', startInteraction);
+        window.addEventListener('pointerup', endInteraction);
+        window.addEventListener('pointercancel', endInteraction);
+        window.addEventListener('blur', endInteraction);
+        frame = requestAnimationFrame(advance);
+        return () => {
+            cancelAnimationFrame(frame);
+            viewport.removeEventListener('pointerdown', startInteraction);
+            window.removeEventListener('pointerup', endInteraction);
+            window.removeEventListener('pointercancel', endInteraction);
+            window.removeEventListener('blur', endInteraction);
+        };
+    }, [copies, paused, reducedMotion, scrolling]);
+
+    if (!reviews.length) return null;
 
     return (
         <Section id="reviews" title="What people say">
-            <div className="review-window" data-scrolling={scrolling} data-paused={paused}>
+            <div className="review-window" ref={reviewWindow} data-scrolling={scrolling}
+                data-lenis-prevent-horizontal="" tabIndex={scrolling ? 0 : undefined}
+                aria-label="Reviews, scroll horizontally">
                 <div className="review-track">
                     {Array.from({ length: scrolling ? copies * 2 : 1 }, (_, copy) => (
                         <div className={'review-group' + (copy ? ' review-duplicate' : '')}
