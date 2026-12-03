@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll } from 'motion/react';
-import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../content';
 import useTheme from '../hooks/useTheme';
 
@@ -37,15 +37,12 @@ export default function Navbar() {
                     </a>
 
                     <div className="nav-links">
-                        {links.slice(0, -1).map(link => (
+                        {links.map(link => (
                             <a key={link.id} href={'#' + link.id}>{link.label}</a>
                         ))}
                     </div>
 
                     <div className="nav-actions">
-                        <a className="nav-contact" href="#contact">
-                            Contact <ArrowUpRight size={14} />
-                        </a>
                         <button
                             className="icon-button"
                             onClick={toggleTheme}
@@ -67,7 +64,7 @@ export default function Navbar() {
                     <div id="mobile-links" className="mobile-links" hidden={!menuOpen}>
                         {links.map(link => (
                             <a key={link.id} href={'#' + link.id} onClick={() => setMenuOpen(false)}>
-                                {link.label} <ArrowUpRight size={16} />
+                                {link.label}
                             </a>
                         ))}
                     </div>

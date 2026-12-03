@@ -42,7 +42,7 @@ export const skills = [
     },
     {
         title: 'Data & automation',
-        items: ['MySQL', 'SQL', 'AI-assisted development & testing', 'n8n'],
+        items: ['MySQL', 'SQL', 'AI-assisted development & testing'],
     },
 ];
 
@@ -67,3 +67,8 @@ export const credentials = [
     { title: 'Computer Systems Servicing', issuer: 'Technical Education and Skills Development Authority (TESDA)', date: '2024', kind: 'certificate', label: 'NC II' },
     { title: 'Programming (Java)', issuer: 'Technical Education and Skills Development Authority (TESDA)', date: '2024', kind: 'certificate', label: 'NC III' },
 ];
+
+export const reviewEmail = 'rrenomeronjr@gmail.com';
+
+// Publish only genuine reviews with the author's permission.
+export const reviews: { name: string; relationship: string; message: string }[] = [];

@@ -372,3 +372,160 @@
         gap: 12px;
     }
 }
+
+/* Reviews */
+.review-window {
+    overflow: hidden;
+}
+
+.review-track, .review-group {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+}
+
+.review-track {
+    margin-inline: auto;
+}
+
+.review-card {
+    width: min(300px, calc(100vw - 52px));
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.review-card blockquote {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.review-card figcaption {
+    display: grid;
+    gap: 3px;
+    font-size: 14px;
+}
+
+.review-card figcaption span {
+    color: var(--muted);
+}
+
+.review-window[data-scrolling="true"] .review-track {
+    margin: 0;
+    animation: review-scroll 65s linear infinite;
+}
+
+.review-window:hover .review-track,
+.review-window[data-paused="true"] .review-track {
+    animation-play-state: paused;
+}
+
+@keyframes review-scroll {
+    to { transform: translateX(calc(-50% - 8px)); }
+}
+
+.review-pause {
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.review-intro {
+    color: var(--muted);
+    margin: 0 auto 28px;
+}
+
+.review-form {
+    max-width: 620px;
+    margin-inline: auto;
+    display: grid;
+    gap: 20px;
+    text-align: left;
+}
+
+.review-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.review-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.review-form input:not([type="checkbox"]), .review-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+.review-form input:focus-visible, .review-form textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.review-form .review-consent {
+    display: flex;
+    align-items: flex-start;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.review-consent input {
+    margin-top: 4px;
+    accent-color: var(--accent);
+}
+
+.review-form .button {
+    justify-self: center;
+}
+
+.review-note {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.review-note a {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .review-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .review-window {
+        overflow-x: auto;
+    }
+
+    .review-duplicate, .review-pause {
+        display: none;
+    }
+}
