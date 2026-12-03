@@ -11,7 +11,7 @@
     --onaccent: #17230e;
     --nav: rgba(16, 18, 16, .88);
     --depth-shadow: 0 26px 64px rgba(0, 0, 0, .38);
-    --text-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+    --grid-line: rgba(165, 193, 152, .25);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
 }
@@ -28,7 +28,7 @@
     --onaccent: #fff;
     --nav: rgba(245, 246, 241, .9);
     --depth-shadow: 0 26px 64px rgba(28, 38, 27, .13);
-    --text-shadow: 0 12px 32px rgba(28, 38, 27, .08);
+    --grid-line: rgba(66, 108, 43, .20);
 }
 
 *, *::before, *::after {

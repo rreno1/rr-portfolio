@@ -8,12 +8,10 @@ export default function Experience() {
             <div className="timeline">
                 {experience.map((job, index) => (
                     <Reveal key={job.title} delay={index * 0.08} className="timeline-item">
-                        <span className="timeline-period">{job.period}</span>
-                        <div>
-                            <h3>{job.title}</h3>
-                            <span className="organization">{job.organization}</span>
-                            <p>{job.description}</p>
-                        </div>
+                        <p className="timeline-period">{job.period}</p>
+                        <h3>{job.title}</h3>
+                        <p className="organization">{job.organization}</p>
+                        <p>{job.description}</p>
                     </Reveal>
                 ))}
             </div>

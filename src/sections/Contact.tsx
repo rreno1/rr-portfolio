@@ -1,11 +1,10 @@
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import Walkthrough from '../components/Walkthrough';
 import { profile } from '../content';
 
 export default function Contact() {
     return (
-        <Walkthrough id="contact" className="contact shell">
+        <section id="contact" className="contact shell">
             <Reveal>
                 <h2>Let’s connect<span className="accent">.</span></h2>
                 <p>{profile.contactMessage}</p>
@@ -18,6 +17,6 @@ export default function Contact() {
                     )}
                 </div>
             </Reveal>
-        </Walkthrough>
+        </section>
     );
 }
