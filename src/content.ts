@@ -29,7 +29,7 @@ export const projects = [
         id: 'compi',
         title: 'Compi',
         category: 'Personal companion',
-        description: 'My personal companion app for keeping track of my daily activities and organizing what I do. Built with a web app and a mobile client that share the same data, with an AI assistant to help manage records.',
+        description: 'My personal companion app for managing everyday life in one place. I use it to track my finances, manage household inventory, save recipes, and organize my daily activities and tasks. It includes a web app, a mobile client, and an AI assistant to help manage records.',
         stack: ['React', 'TypeScript', 'React Native', 'Firebase', 'Gemini'],
         image: '',
         imageAlt: '',
