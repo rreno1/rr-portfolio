@@ -15,18 +15,18 @@ export default function Projects() {
                                 <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
                             </div>
                         )}
+                        {project.url && (
+                            <a className="project-external-link" href={project.url} target="_blank" rel="noreferrer"
+                                tabIndex={isDuplicate ? -1 : undefined} aria-label={'Visit ' + project.title + ' (opens in a new tab)'}>
+                                <ArrowUpRight size={20} aria-hidden="true" />
+                            </a>
+                        )}
                         <div className="project-info">
                             <p className="project-meta">{project.category} · {project.status}</p>
                             <h3>{project.title}</h3>
                             <p>{project.description}</p>
                             <p className="project-stack">{project.stack.join(' · ')}</p>
                             {project.note && <p className="staging-note">{project.note}</p>}
-                            {project.url && (
-                                <a className="project-link" href={project.url} target="_blank" rel="noreferrer"
-                                    tabIndex={isDuplicate ? -1 : undefined} aria-label={'Visit ' + project.title}>
-                                    Visit website <ArrowUpRight size={17} />
-                                </a>
-                            )}
                         </div>
                     </article>
                 )}
