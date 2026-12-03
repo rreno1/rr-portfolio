@@ -15,7 +15,7 @@ npm run preview
 
 - `src/content.ts`: name, bio, projects, skills, experience, credentials, and contact details.
 - `src/sections/`: homepage sections.
-- `src/components/`: reusable navigation, footer, section headings, and reveal animation.
+- `src/components/`: reusable navigation, footer, section headings, reveal animation, and shared horizontal carousel.
 - `src/hooks/`: theme preference. Native CSS handles smooth scrolling.
 - `src/styles/`: global styles, reusable elements, and section layouts.
 - `public/images/`: photographs and project images. Add a portrait here and set `profile.photoUrl` to its relative path in `src/content.ts`.
@@ -28,7 +28,7 @@ The PESO project links to its staging site; visitors should not submit real pers
 
 ## Cursor interactions
 
-`WarpGrid.tsx` draws the hero grid with a bounded Canvas 2D buffer and only animates while responding to pointer movement. Touch users can warp it without blocking scrolling. Project and credential hover effects are CSS-only. Reveal animations share an IntersectionObserver. Reduced-motion users get a static grid, and the page scrolls normally.
+`WarpGrid.tsx` draws the hero grid with a bounded Canvas 2D buffer and only animates while responding to pointer movement. Touch users can warp it without blocking scrolling. Project and credential hover effects are CSS-only. Selected Work and Reviews use a shared full-width horizontal carousel with independent Pause/Resume controls and native manual scrolling. Only visible, unpaused carousels animate; reduced-motion users can scroll without autoplay. Reveal animations share an IntersectionObserver. Reduced-motion users get a static grid, and the page scrolls normally.
 
 ## Reviews
 

@@ -1,34 +1,36 @@
 import { ArrowUpRight } from 'lucide-react';
+import HorizontalCarousel from '../components/HorizontalCarousel';
 import Section from '../components/Section';
-import Reveal from '../components/Reveal';
 import { projects } from '../content';
 
 export default function Projects() {
     return (
-        <Section id="work" title="Selected work">
-            <Reveal className="project-gallery">
-                {projects.map(project => (
-                    <article key={project.id} className="project-card">
-                        {project.image && (
-                            <div className="project-image">
-                                <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
-                            </div>
-                        )}
-                        <div className="project-info">
-                            <p className="project-meta">{project.category} · {project.status}</p>
-                            <h3>{project.title}</h3>
-                            <p>{project.description}</p>
-                            <p className="project-stack">{project.stack.join(' · ')}</p>
-                            {project.note && <p className="staging-note">{project.note}</p>}
-                            {project.url && (
-                                <a className="project-link" href={project.url} target="_blank" rel="noreferrer">
-                                    Visit website <ArrowUpRight size={17} />
-                                </a>
-                            )}
-                        </div>
-                    </article>
-                ))}
-            </Reveal>
+        <Section id="work" title="Selected work" fullWidth>
+            <HorizontalCarousel items={projects} label="projects" className="project-carousel"
+                getItemKey={project => project.id}
+                renderItem={(project, isDuplicate) => (
+            <article className="project-card">
+                {project.image && (
+                    <div className="project-image">
+                        <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
+                    </div>
+                )}
+                <div className="project-info">
+                    <p className="project-meta">{project.category} · {project.status}</p>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <p className="project-stack">{project.stack.join(' · ')}</p>
+                    {project.note && <p className="staging-note">{project.note}</p>}
+                    {project.url && (
+                        <a className="project-link" href={project.url} target="_blank" rel="noreferrer"
+                            tabIndex={isDuplicate ? -1 : undefined} aria-label={'Visit ' + project.title}>
+                            Visit website <ArrowUpRight size={17} />
+                        </a>
+                    )}
+                </div>
+            </article>
+                )}
+            />
         </Section>
     );
 }

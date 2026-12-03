@@ -5,12 +5,13 @@ type SectionProps = {
     id: string;
     title: string;
     children: ReactNode;
+    fullWidth?: boolean;
 };
 
-export default function Section({ id, title, children }: SectionProps) {
+export default function Section({ id, title, children, fullWidth = false }: SectionProps) {
     return (
-        <section id={id} className="section shell">
-            <Reveal className="section-heading">
+        <section id={id} className={fullWidth ? "section section-full-width" : "section shell"}>
+            <Reveal className={fullWidth ? "section-heading shell" : "section-heading"}>
                 <h2>{title}</h2>
             </Reveal>
             {children}

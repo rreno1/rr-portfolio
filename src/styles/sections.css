@@ -131,14 +131,6 @@
 }
 
 /* Projects */
-.project-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    text-align: left;
-}
-
 .project-card, .credential-card {
     min-width: 0;
     transition: transform .25s ease, border-color .25s ease;
@@ -150,8 +142,9 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    flex: 1 1 280px;
-    max-width: 760px;
+    width: min(400px, calc(100vw - 52px));
+    height: 100%;
+    text-align: left;
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     min-height: 540px;
@@ -361,9 +354,13 @@
 
 /* CSS-only hover: no pointer-move handlers or layout resizing. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .project-card:hover, .credential-card:hover {
+    .credential-card:hover {
         border-color: var(--accent);
         transform: translateY(-3px);
+    }
+
+    .project-card:hover {
+        border-color: var(--accent);
     }
 
     .project-card:hover img {
@@ -393,50 +390,59 @@
         margin-top: 32px;
     }
 
-    .project-gallery {
-        flex-direction: column;
-    }
-
-    .project-card {
-        flex: auto;
-        max-width: none;
-    }
-
     .credential-card {
         gap: 12px;
     }
 }
 
-/* Reviews */
-#reviews {
+/* Shared full-width carousel */
+.section-full-width {
     width: 100%;
 }
 
-#reviews .section-heading {
-    padding-inline: 18px;
-}
-
-.review-window {
+.carousel-viewport {
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-behavior: auto;
     scrollbar-width: thin;
     touch-action: pan-x pan-y;
+    padding-block: 5px;
 }
 
-.review-track, .review-group {
+.carousel-track, .carousel-group {
     display: flex;
     gap: 16px;
     width: max-content;
 }
 
-.review-track {
+.carousel-track {
     margin-inline: auto;
 }
 
+.carousel-viewport[data-autoplay="true"] .carousel-track {
+    margin-inline: 0;
+}
+
+.carousel-item {
+    display: flex;
+    flex: none;
+    min-width: 0;
+}
+
+.carousel-pause {
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    padding: 12px;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* Reviews */
 .review-card {
     width: min(300px, calc(100vw - 52px));
+    height: 100%;
     margin: 0;
     padding: 24px;
     display: flex;
@@ -460,19 +466,6 @@
 
 .review-card figcaption span {
     color: var(--muted);
-}
-
-.review-window[data-scrolling="true"] .review-track {
-    margin: 0;
-}
-
-.review-pause {
-    color: var(--muted);
-    background: transparent;
-    border: 0;
-    padding: 12px;
-    margin-top: 8px;
-    font-size: 13px;
 }
 
 .review-intro {
