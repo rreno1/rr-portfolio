@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-page="reviews">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Read published reviews and testimonials about Ritz Renomeron." />
+        <meta name="theme-color" content="#111311" />
+        <meta property="og:title" content="Reviews &amp; Testimonials — Ritz Renomeron" />
+        <meta property="og:description" content="Thoughts and experiences from students, colleagues and collaborators." />
+        <meta property="og:type" content="website" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <title>Reviews &amp; Testimonials — Ritz Renomeron</title>
+        <script>
+            // Set the theme before rendering to prevent a flash of the wrong color.
+            let theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            try {
+                theme = localStorage.getItem('rr-theme') || theme;
+            } catch {}
+            document.documentElement.dataset.theme = theme;
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

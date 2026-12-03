@@ -10,7 +10,7 @@ const navigationLinks = [
     { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ homeHref = '' }: { homeHref?: string }) {
     const { theme, toggleTheme } = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
     const scrollProgressRef = useRef<HTMLDivElement>(null);
@@ -68,13 +68,13 @@ export default function Navbar() {
             <div ref={scrollProgressRef} className="progress" aria-hidden="true" />
             <header className="header">
                 <nav className="nav shell" aria-label="Main navigation">
-                    <a className="wordmark" href="#top" aria-label={profile.displayName + ' home'}>
+                    <a className="wordmark" href={homeHref || "#top"} aria-label={profile.displayName + ' home'}>
                         rr<span>.</span>
                     </a>
 
                     <div className="nav-links">
                         {navigationLinks.map(link => (
-                            <a key={link.id} href={'#' + link.id}>{link.label}</a>
+                            <a key={link.id} href={homeHref + '#' + link.id}>{link.label}</a>
                         ))}
                     </div>
 
@@ -99,7 +99,7 @@ export default function Navbar() {
 
                     <div id="mobile-links" className="mobile-links" hidden={!menuOpen}>
                         {navigationLinks.map(link => (
-                            <a key={link.id} href={'#' + link.id} onClick={() => setMenuOpen(false)}>
+                            <a key={link.id} href={homeHref + '#' + link.id} onClick={() => setMenuOpen(false)}>
                                 {link.label}
                             </a>
                         ))}

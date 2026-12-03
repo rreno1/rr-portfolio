@@ -1,50 +1,36 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { type FormEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 import HorizontalCarousel from '../components/HorizontalCarousel';
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
 import { reviewEmail } from '../content';
+import { dailyReviews, reviewKey, useManilaDay, useReviews, type Review } from '../hooks/useReviews';
 
-type Review = { name: string; relationship: string; message: string };
-
-function isReview(value: unknown): value is Review {
-    if (typeof value !== 'object' || value === null) return false;
-    const review = value as Record<string, unknown>;
-    return ['name', 'relationship', 'message'].every(key => typeof review[key] === 'string');
+export function ReviewCard({ review }: { review: Review }) {
+    return (
+        <figure className="review-card">
+            <blockquote>{review.message}</blockquote>
+            <figcaption>
+                <strong>{review.name}</strong>
+                <span>{review.relationship}</span>
+            </figcaption>
+        </figure>
+    );
 }
 
 export function ReviewCarousel() {
-    const [reviews, setReviews] = useState<Review[]>([]);
-
-    useEffect(() => {
-        const controller = new AbortController();
-        fetch('./reviews.json', { signal: controller.signal, cache: 'no-cache' })
-            .then(response => response.ok ? response.json() : [])
-            .then((data: unknown) => {
-                if (!controller.signal.aborted && Array.isArray(data)) {
-                    setReviews(data.filter(isReview));
-                }
-            })
-            .catch(() => { /* Hide the section when review data is unavailable. */ });
-        return () => controller.abort();
-    }, []);
-
-
-    if (!reviews.length) return null;
-
+    const { reviews, status } = useReviews();
+    const day = useManilaDay();
+    if (status !== 'ready' || !reviews.length) return null;
     return (
         <Section id="reviews" title="What people say" fullWidth>
-            <HorizontalCarousel items={reviews} label="Reviews"
-                getItemKey={review => review.name + review.message}
-                renderItem={review => (
-                    <figure className="review-card">
-                        <blockquote>{review.message}</blockquote>
-                        <figcaption>
-                            <strong>{review.name}</strong>
-                            <span>{review.relationship}</span>
-                        </figcaption>
-                    </figure>
-                )}
+            <HorizontalCarousel key={day} items={dailyReviews(reviews, day)} label="Reviews"
+                getItemKey={reviewKey}
+                renderItem={review => <ReviewCard review={review} />}
             />
+            <div className="review-more shell">
+                <a className="review-text-link" href="/reviews/">View more reviews <ArrowRight size={16} aria-hidden="true" /></a>
+            </div>
         </Section>
     );
 }
