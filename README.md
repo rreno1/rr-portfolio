@@ -28,11 +28,11 @@ The PESO project links to its staging site; visitors should not submit real pers
 
 ## Cursor interactions
 
-`WarpGrid.tsx` draws the hero grid with a bounded Canvas 2D buffer and only animates while responding to pointer movement. Touch users can warp it without blocking scrolling. Project and credential hover effects are CSS-only. Selected Work and Reviews use a shared full-width horizontal carousel with independent Pause/Resume controls and native manual scrolling. Only visible, unpaused carousels animate; reduced-motion users can scroll without autoplay. Reveal animations share an IntersectionObserver. Reduced-motion users get a static grid, and the page scrolls normally.
+`WarpGrid.tsx` draws the hero grid with a bounded Canvas 2D buffer and only animates while responding to pointer movement. Touch users can warp it without blocking scrolling. Project and credential hover effects are CSS-only. Selected Work and Reviews use a shared full-width horizontal carousel with native manual scrolling. Autoplay pauses on hover, touch contact and keyboard focus, then resumes after interaction and scroll momentum end. Only visible carousels animate; reduced-motion users can scroll without autoplay. Reveal animations share an IntersectionObserver. Reduced-motion users get a static grid, and the page scrolls normally.
 
 ## Reviews
 
-Visitors fill out the review form and send the prepared message using their email app. No backend or account is required. After receiving consent, append a genuine testimonial to `public/reviews.json` with `name`, `relationship`, and `message` fields, then commit the change. Preserve the reviewer’s original wording. The review section is hidden until a testimonial is published; two or more reviews scroll in a full-width continuous row with manual horizontal scrolling and a Pause/Resume button. The animation stops off-screen or when the document is hidden. A single review is centered and stationary; reduced-motion users can scroll without autoplay.
+Visitors fill out the review form and send the prepared message using their email app. No backend or account is required. After receiving consent, append a genuine testimonial to `public/reviews.json` with `name`, `relationship`, and `message` fields, then commit the change. Preserve the reviewer’s original wording. The review section is hidden until a testimonial is published; two or more reviews scroll in a full-width continuous row with manual horizontal scrolling, hover-to-pause and hold-to-pause touch interaction. The animation stops off-screen or when the document is hidden. A single review is centered and stationary; reduced-motion users can scroll without autoplay.
 
 ## Code conventions and performance
 

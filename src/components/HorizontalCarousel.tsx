@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 const AUTOPLAY_PIXELS_PER_MS = 0.02;
 const MANUAL_SCROLL_GRACE_MS = 220;
@@ -14,10 +14,8 @@ type CarouselProps<Item> = {
 export default function HorizontalCarousel<Item>({
     items, label, getItemKey, renderItem,
 }: CarouselProps<Item>) {
-    const viewportId = useId();
     const viewportRef = useRef<HTMLDivElement>(null);
     const firstGroupRef = useRef<HTMLDivElement>(null);
-    const [isPaused, setIsPaused] = useState(false);
     const [prefersReducedMotion, setPrefersReducedMotion] = useState(
         () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     );
@@ -57,16 +55,36 @@ export default function HorizontalCarousel<Item>({
     useEffect(() => {
         const viewport = viewportRef.current;
         const loopWidth = layout.loopWidth;
-        if (!viewport || !canAutoplay || isPaused || !loopWidth) return;
+        if (!viewport || !canAutoplay || !loopWidth) return;
 
         let animationFrame = 0;
         let lastFrameTime = 0;
         let scrollPosition = viewport.scrollLeft;
         let lastWrittenPosition = scrollPosition;
         let manualScrollUntil = 0;
+        let isHovered = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+            viewport.matches(':hover');
         let isPointerDown = false;
         let hasKeyboardFocus = viewport.matches(':focus-visible') || !!viewport.querySelector(':focus-visible');
         let isVisible = false;
+        const activeTouches = new Set<number>();
+
+        function synchronizeScrollPosition() {
+            scrollPosition = viewport!.scrollLeft;
+            lastWrittenPosition = scrollPosition;
+        }
+
+        function updateAnimation() {
+            const isInteracting = isHovered || isPointerDown || activeTouches.size > 0 || hasKeyboardFocus;
+            if (isVisible && !document.hidden && !isInteracting) {
+                if (!animationFrame) animationFrame = requestAnimationFrame(animate);
+            } else {
+                cancelAnimationFrame(animationFrame);
+                animationFrame = 0;
+                lastFrameTime = 0;
+                synchronizeScrollPosition();
+            }
+        }
 
         function animate(timestamp: number) {
             animationFrame = 0;
@@ -74,14 +92,13 @@ export default function HorizontalCarousel<Item>({
             lastFrameTime = timestamp;
             const actualPosition = viewport!.scrollLeft;
 
-            // Native touch, wheel, trackpad and keyboard scrolling remain in control.
+            // Respect native swipes, trackpad scrolling and momentum before resuming autoplay.
             if (Math.abs(actualPosition - lastWrittenPosition) > 0.5) {
-                scrollPosition = actualPosition;
-                lastWrittenPosition = actualPosition;
+                synchronizeScrollPosition();
                 manualScrollUntil = timestamp + MANUAL_SCROLL_GRACE_MS;
             }
 
-            if (!isPointerDown && timestamp >= manualScrollUntil && !hasKeyboardFocus) {
+            if (timestamp >= manualScrollUntil) {
                 scrollPosition = (scrollPosition + elapsed * AUTOPLAY_PIXELS_PER_MS) % loopWidth;
                 viewport!.scrollLeft = scrollPosition;
                 lastWrittenPosition = viewport!.scrollLeft;
@@ -89,54 +106,121 @@ export default function HorizontalCarousel<Item>({
             updateAnimation();
         }
 
-        function updateAnimation() {
-            if (isVisible && !document.hidden) {
-                if (!animationFrame) animationFrame = requestAnimationFrame(animate);
-            } else {
-                cancelAnimationFrame(animationFrame);
-                animationFrame = 0;
-                lastFrameTime = 0;
+        function handleManualScroll() {
+            if (Math.abs(viewport!.scrollLeft - lastWrittenPosition) > 0.5) {
+                synchronizeScrollPosition();
+                manualScrollUntil = performance.now() + MANUAL_SCROLL_GRACE_MS;
             }
         }
 
-        const handlePointerDown = () => { isPointerDown = true; hasKeyboardFocus = false; };
-        const handlePointerUp = () => { isPointerDown = false; };
-        const handleFocus = (event: FocusEvent) => {
+        function handlePointerEnter(event: PointerEvent) {
+            if (event.pointerType === 'touch') return;
+            isHovered = true;
+            updateAnimation();
+        }
+
+        function handlePointerLeave(event: PointerEvent) {
+            if (event.pointerType === 'touch') return;
+            isHovered = false;
+            updateAnimation();
+        }
+
+        function handlePointerDown(event: PointerEvent) {
+            // Touch is handled separately: native panning can cancel pointer events
+            // even though the user's finger is still on the screen.
+            if (event.pointerType === 'touch') return;
+            isPointerDown = true;
+            hasKeyboardFocus = false;
+            updateAnimation();
+        }
+
+        function handlePointerUp(event: PointerEvent) {
+            if (event.pointerType === 'touch') return;
+            isPointerDown = false;
+            updateAnimation();
+        }
+
+        function handleTouchStart(event: TouchEvent) {
+            isHovered = false;
+            hasKeyboardFocus = false;
+            for (const touch of Array.from(event.changedTouches)) activeTouches.add(touch.identifier);
+            updateAnimation();
+        }
+
+        function handleTouchEnd(event: TouchEvent) {
+            let didReleaseTouch = false;
+            for (const touch of Array.from(event.changedTouches)) {
+                if (activeTouches.delete(touch.identifier)) didReleaseTouch = true;
+            }
+            if (!didReleaseTouch) return;
+            if (activeTouches.size === 0) {
+                synchronizeScrollPosition();
+                manualScrollUntil = performance.now() + MANUAL_SCROLL_GRACE_MS;
+            }
+            updateAnimation();
+        }
+
+        function handleFocus(event: FocusEvent) {
             hasKeyboardFocus = event.target instanceof HTMLElement && event.target.matches(':focus-visible');
-        };
-        const handleFocusOut = () => { hasKeyboardFocus = false; };
+            updateAnimation();
+        }
+
+        function handleFocusOut() {
+            hasKeyboardFocus = false;
+            updateAnimation();
+        }
+
+        function handleWindowBlur() {
+            isPointerDown = false;
+            isHovered = false;
+            activeTouches.clear();
+            updateAnimation();
+        }
+
         const visibilityObserver = new IntersectionObserver(entries => {
             isVisible = entries.some(entry => entry.isIntersecting);
             updateAnimation();
         });
         visibilityObserver.observe(viewport);
 
+        viewport.addEventListener('pointerenter', handlePointerEnter);
+        viewport.addEventListener('pointerleave', handlePointerLeave);
         viewport.addEventListener('pointerdown', handlePointerDown);
+        viewport.addEventListener('touchstart', handleTouchStart, { passive: true });
+        viewport.addEventListener('scroll', handleManualScroll, { passive: true });
         viewport.addEventListener('focusin', handleFocus);
         viewport.addEventListener('focusout', handleFocusOut);
         window.addEventListener('pointerup', handlePointerUp);
         window.addEventListener('pointercancel', handlePointerUp);
-        window.addEventListener('blur', handlePointerUp);
+        window.addEventListener('touchend', handleTouchEnd, { passive: true });
+        window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+        window.addEventListener('blur', handleWindowBlur);
         document.addEventListener('visibilitychange', updateAnimation);
 
         return () => {
             cancelAnimationFrame(animationFrame);
             visibilityObserver.disconnect();
+            viewport.removeEventListener('pointerenter', handlePointerEnter);
+            viewport.removeEventListener('pointerleave', handlePointerLeave);
             viewport.removeEventListener('pointerdown', handlePointerDown);
+            viewport.removeEventListener('touchstart', handleTouchStart);
+            viewport.removeEventListener('scroll', handleManualScroll);
             viewport.removeEventListener('focusin', handleFocus);
             viewport.removeEventListener('focusout', handleFocusOut);
             window.removeEventListener('pointerup', handlePointerUp);
             window.removeEventListener('pointercancel', handlePointerUp);
-            window.removeEventListener('blur', handlePointerUp);
+            window.removeEventListener('touchend', handleTouchEnd);
+            window.removeEventListener('touchcancel', handleTouchEnd);
+            window.removeEventListener('blur', handleWindowBlur);
             document.removeEventListener('visibilitychange', updateAnimation);
         };
-    }, [canAutoplay, isPaused, layout.loopWidth]);
+    }, [canAutoplay, layout.loopWidth]);
 
     if (!items.length) return null;
 
     return (
         <div className="horizontal-carousel">
-            <div id={viewportId} className="carousel-viewport" ref={viewportRef}
+            <div className="carousel-viewport" ref={viewportRef}
                 data-autoplay={canAutoplay} tabIndex={items.length > 1 ? 0 : undefined}
                 aria-label={label + ', scroll horizontally'}>
                 <div className="carousel-track">
@@ -153,12 +237,6 @@ export default function HorizontalCarousel<Item>({
                     ))}
                 </div>
             </div>
-            {canAutoplay && (
-                <button className="carousel-pause" type="button" aria-controls={viewportId}
-                    onClick={() => setIsPaused(paused => !paused)}>
-                    {isPaused ? 'Resume ' : 'Pause '}{label.toLowerCase()}
-                </button>
-            )}
         </div>
     );
 }

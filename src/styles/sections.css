@@ -470,15 +470,6 @@ a.contact-social-icon:hover {
     min-width: 0;
 }
 
-.carousel-pause {
-    color: var(--muted);
-    background: transparent;
-    border: 0;
-    padding: 12px;
-    margin-top: 8px;
-    font-size: 13px;
-}
-
 /* Reviews */
 .review-card {
     width: min(300px, calc(100vw - 52px));
