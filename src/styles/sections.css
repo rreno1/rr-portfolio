@@ -109,9 +109,14 @@
 .skill-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 40px;
+    gap: 16px;
     max-width: 740px;
     margin: 40px auto 0;
+}
+
+.skill-row {
+    padding: 22px;
+    text-align: left;
 }
 
 .skill-row h3 {
@@ -136,10 +141,7 @@
 
 .project-card, .credential-card {
     min-width: 0;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    transition: transform .25s ease, border-color .25s ease;
 }
 
 .project-card {
@@ -150,12 +152,12 @@
     justify-content: flex-end;
     flex: 1 1 280px;
     max-width: 760px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
     min-height: 540px;
     overflow: hidden;
     background: #14221c;
     color: #fff;
-    transition: flex-grow .45s cubic-bezier(.22, 1, .36, 1), transform .28s ease,
-        box-shadow .28s ease, border-color .28s ease;
 }
 
 .project-image {
@@ -172,7 +174,6 @@
     height: 100%;
     object-fit: cover;
     object-position: center 36%;
-    transform: scale(1.04);
     transition: transform .3s ease-out;
 }
 
@@ -196,8 +197,8 @@
     gap: 10px;
     padding: clamp(22px, 3vw, 30px);
     margin-top: 180px;
-    background: linear-gradient(to bottom, transparent, rgba(7, 12, 10, .55) 32%);
-    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(7, 12, 10, .12), rgba(7, 12, 10, .66) 40%);
+    border-top: 1px solid rgba(255, 255, 255, .10);
 }
 
 .project-info h3 {
@@ -232,7 +233,6 @@
     margin-top: 4px;
     font-weight: 600;
     color: #c1ef9b;
-    pointer-events: auto;
 }
 
 .project-link:hover {
@@ -349,20 +349,23 @@
     margin-inline: auto;
 }
 
-/* Pointer effects are decorative, never required for reading. */
+/* CSS-only hover: no pointer-move handlers or layout resizing. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .project-card:hover, .credential-card:hover {
         border-color: var(--accent);
-        box-shadow: var(--depth-shadow);
-        transform: perspective(900px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    }
-
-    .project-card:hover, .project-card:focus-within {
-        flex-grow: 1.6;
+        transform: translateY(-3px);
     }
 
     .project-card:hover img {
-        transform: translate(var(--pointer-x, 0px), var(--pointer-y, 0px)) scale(1.1);
+        transform: scale(1.035);
+    }
+}
+
+@supports (backdrop-filter: blur(6px)) {
+    @media (min-width: 601px) {
+        .project-info {
+            backdrop-filter: blur(6px);
+        }
     }
 }
 
@@ -385,7 +388,6 @@
     }
 
     .skill-list {
-        gap: 24px;
         margin-top: 32px;
     }
 
@@ -404,9 +406,12 @@
 }
 
 /* Reviews */
-#reviews .review-window {
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
+#reviews {
+    width: 100%;
+}
+
+#reviews .section-heading {
+    padding-inline: 18px;
 }
 
 .review-window {
@@ -436,9 +441,6 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 24px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
     text-align: left;
     overflow-wrap: anywhere;
 }
@@ -479,6 +481,7 @@
 .review-form {
     max-width: 620px;
     margin-inline: auto;
+    padding: clamp(18px, 4vw, 28px);
     display: grid;
     gap: 20px;
     text-align: left;
@@ -540,22 +543,9 @@
     overflow-wrap: anywhere;
 }
 
-.review-note a {
-    text-decoration: underline;
-}
-
 @media (max-width: 600px) {
     .review-fields {
         grid-template-columns: 1fr;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .review-window {
-        overflow-x: auto;
-    }
-
-    .review-duplicate, .review-pause {
-        display: none;
-    }
-}
