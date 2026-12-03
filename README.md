@@ -28,4 +28,8 @@ The PESO project links to its staging site; visitors should not submit real pers
 
 ## Cursor interactions
 
-`WarpGrid.tsx` draws the hero grid using Canvas 2D and only animates while responding to pointer movement. `PointerCard.tsx` supplies pointer offsets to project and qualification cards. Touch and reduced-motion users get a stable layout without pointer effects. The page scrolls normally.
+`WarpGrid.tsx` draws the hero grid using Canvas 2D and only animates while responding to pointer movement. `PointerCard.tsx` supplies pointer offsets to project and qualification cards. Touch users can warp the hero grid with a finger without blocking scrolling. Reduced-motion users get a static grid. The page scrolls normally.
+
+## Reviews
+
+Visitors fill out the review form and send the prepared message using their email app. No backend or account is required. After receiving consent, add a genuine testimonial to the reviews array in src/content.ts and commit the change. The review section is hidden until a testimonial is published; two or more reviews scroll in a continuous row. A single review is centered and stationary.

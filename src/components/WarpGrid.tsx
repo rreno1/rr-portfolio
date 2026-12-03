@@ -86,17 +86,30 @@ export default function WarpGrid() {
             draw();
         }
 
-        function move(event: PointerEvent) {
-            if (!hero || reducedMotion.matches || event.pointerType === 'touch') return;
+        function moveTo(clientX: number, clientY: number) {
+            if (!hero || reducedMotion.matches) return;
             const bounds = hero.getBoundingClientRect();
-            target.x = event.clientX - bounds.left;
-            target.y = event.clientY - bounds.top;
+            target.x = clientX - bounds.left;
+            target.y = clientY - bounds.top;
             if (pointer.strength < 0.01) {
                 pointer.x = target.x;
                 pointer.y = target.y;
             }
             target.strength = 1;
             start();
+        }
+
+        function move(event: PointerEvent) {
+            if (event.pointerType !== 'touch') moveTo(event.clientX, event.clientY);
+        }
+
+        function touch(event: TouchEvent) {
+            const finger = event.touches[0];
+            if (event.touches.length === 1 && finger) {
+                moveTo(finger.clientX, finger.clientY);
+            } else {
+                reset();
+            }
         }
 
         function reset() {
@@ -117,6 +130,10 @@ export default function WarpGrid() {
         themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
         hero.addEventListener('pointermove', move);
         hero.addEventListener('pointerleave', reset);
+        hero.addEventListener('touchstart', touch, { passive: true });
+        hero.addEventListener('touchmove', touch, { passive: true });
+        hero.addEventListener('touchend', reset, { passive: true });
+        hero.addEventListener('touchcancel', reset, { passive: true });
         reducedMotion.addEventListener('change', reset);
         resize();
 
@@ -126,6 +143,10 @@ export default function WarpGrid() {
             themeObserver.disconnect();
             hero.removeEventListener('pointermove', move);
             hero.removeEventListener('pointerleave', reset);
+            hero.removeEventListener('touchstart', touch);
+            hero.removeEventListener('touchmove', touch);
+            hero.removeEventListener('touchend', reset);
+            hero.removeEventListener('touchcancel', reset);
             reducedMotion.removeEventListener('change', reset);
         };
     }, []);
