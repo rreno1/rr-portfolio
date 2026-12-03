@@ -1,5 +1,3 @@
-import { Code2, Server, Network, Database } from 'lucide-react';
-
 export const profile = {
     fullName: 'Romulo Ritz R. Renomeron Jr.',
     displayName: 'ritz reno',
@@ -32,22 +30,18 @@ export const projects = [
 export const skills = [
     {
         title: 'Systems development',
-        icon: Code2,
         items: ['Laravel', 'PHP', 'React', 'TypeScript', 'HTML & CSS'],
     },
     {
         title: 'IT infrastructure',
-        icon: Server,
         items: ['Windows', 'Windows Server', 'Virtualization', 'IT support'],
     },
     {
         title: 'Networking',
-        icon: Network,
         items: ['TCP/IP', 'LAN', 'DNS & DHCP', 'File & printer sharing'],
     },
     {
         title: 'Data & automation',
-        icon: Database,
         items: ['MySQL', 'SQL', 'AI-assisted development & testing', 'n8n'],
     },
 ];
