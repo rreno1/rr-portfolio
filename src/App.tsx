@@ -33,8 +33,8 @@ export default function App() {
     </nav></header>
     <main id="main">
       <section id="top" className="hero shell">
-        <div className="hero-content"><Reveal><p className="hero-kicker">Hi, I’m</p></Reveal>
-        <Reveal delay={0.08}><h1>Ritz<br/>Renomeron<span className="accent">.</span></h1></Reveal>
+        <div className="hero-content"><Reveal><p className="hero-kicker">Romulo Ritz R. Renomeron Jr.</p></Reveal>
+        <Reveal delay={0.08}><h1>ritz reno</h1></Reveal>
         <Reveal delay={0.16}><p className="hero-tagline">IT professional & freelance programmer.</p><p className="hero-description">{profile.intro}</p></Reveal>
         <Reveal delay={0.24} className="hero-actions"><a className="button primary" href="#work">Explore my work <ArrowUpRight size={18}/></a><a className="button secondary" href={profile.github} target="_blank" rel="noreferrer"><Github size={18}/> GitHub</a>{profile.resumeUrl&&<a className="button secondary" href={profile.resumeUrl}>Résumé</a>}</Reveal></div>
         <Reveal delay={0.12} className="hero-photo-frame">{profile.photoUrl ? <img src={profile.photoUrl} alt={profile.shortName} width="720" height="900" /> : <div className="hero-photo-empty" aria-hidden="true"/>}</Reveal>
