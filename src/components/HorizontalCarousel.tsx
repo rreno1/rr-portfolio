@@ -7,13 +7,12 @@ const CAROUSEL_GAP = 16;
 type CarouselProps<Item> = {
     items: readonly Item[];
     label: string;
-    className: string;
     getItemKey: (item: Item) => string;
     renderItem: (item: Item, isDuplicate: boolean) => ReactNode;
 };
 
 export default function HorizontalCarousel<Item>({
-    items, label, className, getItemKey, renderItem,
+    items, label, getItemKey, renderItem,
 }: CarouselProps<Item>) {
     const viewportId = useId();
     const viewportRef = useRef<HTMLDivElement>(null);
@@ -66,7 +65,7 @@ export default function HorizontalCarousel<Item>({
         let lastWrittenPosition = scrollPosition;
         let manualScrollUntil = 0;
         let isPointerDown = false;
-        let hasKeyboardFocus = false;
+        let hasKeyboardFocus = viewport.matches(':focus-visible') || !!viewport.querySelector(':focus-visible');
         let isVisible = false;
 
         function animate(timestamp: number) {
@@ -136,7 +135,7 @@ export default function HorizontalCarousel<Item>({
     if (!items.length) return null;
 
     return (
-        <div className={className}>
+        <div className="horizontal-carousel">
             <div id={viewportId} className="carousel-viewport" ref={viewportRef}
                 data-autoplay={canAutoplay} tabIndex={items.length > 1 ? 0 : undefined}
                 aria-label={label + ', scroll horizontally'}>

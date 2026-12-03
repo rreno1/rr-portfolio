@@ -33,7 +33,7 @@ export function ReviewCarousel() {
 
     return (
         <Section id="reviews" title="What people say" fullWidth>
-            <HorizontalCarousel items={reviews} label="Reviews" className="review-carousel"
+            <HorizontalCarousel items={reviews} label="Reviews"
                 getItemKey={review => review.name + review.message}
                 renderItem={review => (
                     <figure className="review-card">
