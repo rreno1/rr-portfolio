@@ -64,6 +64,6 @@ export const experience = [
 export const credentials = [
     { title: 'BS Information Technology', issuer: 'MLG College of Learning Inc.', date: '2026', kind: 'degree' },
     { title: 'Civil Service Professional Eligibility', issuer: 'Civil Service Commission', date: '2026', kind: 'certificate' },
-    { title: 'NC II Computer Systems Servicing', issuer: 'TESDA', date: '', kind: 'certificate' },
-    { title: 'NC III Programming (Java)', issuer: 'TESDA', date: '', kind: 'certificate' },
+    { title: 'NC II Computer Systems Servicing', issuer: 'Technical Education and Skills Development Authority (TESDA)', date: '2024', kind: 'certificate' },
+    { title: 'NC III Programming (Java)', issuer: 'Technical Education and Skills Development Authority (TESDA)', date: '2024', kind: 'certificate' },
 ];
