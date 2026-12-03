@@ -6,7 +6,7 @@ import Projects from './sections/Projects';
 import Experience from './sections/Experience';
 import Credentials from './sections/Credentials';
 import Contact from './sections/Contact';
-import { Testimonials, LeaveReview } from './sections/Reviews';
+import { ReviewCarousel, LeaveReview } from './sections/Reviews';
 
 export default function App() {
     return (
@@ -18,7 +18,7 @@ export default function App() {
                 <About />
                 <Projects />
                 <Experience />
-                <Testimonials />
+                <ReviewCarousel />
                 <Credentials />
                 <LeaveReview />
                 <Contact />
