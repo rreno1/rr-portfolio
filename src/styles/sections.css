@@ -375,7 +375,12 @@
 
 /* Reviews */
 .review-window {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: auto;
+    scrollbar-width: thin;
+    touch-action: pan-x pan-y;
 }
 
 .review-track, .review-group {
@@ -420,16 +425,6 @@
 
 .review-window[data-scrolling="true"] .review-track {
     margin: 0;
-    animation: review-scroll 65s linear infinite;
-}
-
-.review-window:hover .review-track,
-.review-window[data-paused="true"] .review-track {
-    animation-play-state: paused;
-}
-
-@keyframes review-scroll {
-    to { transform: translateX(calc(-50% - 8px)); }
 }
 
 .review-pause {
