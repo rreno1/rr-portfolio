@@ -7,7 +7,7 @@ export const profile = {
   resumeUrl: '',
   email: '',
   intro: 'I build practical digital systems with an emphasis on usability, maintainability, and the people who depend on them.',
-  about: 'I am a BS Information Technology graduate with experience in web systems, computer infrastructure, and IT instruction. My approach starts with understanding the problem, designing how the system should work, and implementing a solution that is useful and sustainable.'
+  about: 'I am a BS Information Technology graduate with experience in web systems, computer infrastructure, IT instruction, and freelance programming. My approach starts with understanding the problem, designing how the system should work, and implementing a solution that is useful and sustainable.'
 };
 export const projects = [{
   id: 'peso',
@@ -28,7 +28,7 @@ export const skills = [
 ];
 export const experience = [
   {title:'IT Instructor',organization:'MLG College of Learning Inc.',period:'Jun – Nov 2026',description:'Delivered practical IT instruction in computing, computer systems servicing, media and information literacy, and graphic design.'},
-  {title:'Capstone technical adviser',organization:'Academic project guidance',period:'2026',description:'Guided student teams in system planning, development workflows, technical implementation and project documentation.'}
+  {title:'Freelance Programmer & Technical Adviser',organization:'Independent capstone development engagements',period:'2026 – Present',description:'Hired by capstone teams to develop software based on their documented system requirements and manuscripts. Translate specifications into functional applications while continuing to provide technical guidance on system design, implementation, and testing.'}
 ];
 export const credentials = [
   {title:'BS Information Technology',issuer:'MLG College of Learning Inc.',date:'2026'},
