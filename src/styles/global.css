@@ -82,7 +82,7 @@ main {
     height: 100lvh;
     z-index: -1;
     pointer-events: none;
-    background: url('/images/it-pattern.svg') repeat center top / 288px 288px;
+    background: url('/images/it-pattern.svg') repeat center top / 560px 520px;
 }
 
 .portfolio-sections {
