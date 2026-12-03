@@ -358,6 +358,36 @@
     margin-inline: auto;
 }
 
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.contact-social-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--glass-highlight), transparent 75%), var(--glass-surface);
+    color: var(--text);
+    transition: color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+a.contact-social-icon:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.contact-social-icon[aria-disabled="true"] {
+    opacity: .45;
+}
+
 /* CSS-only hover: no pointer-move handlers or layout resizing. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .credential-card:hover {

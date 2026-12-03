@@ -9,7 +9,9 @@ export const profile = {
     github: 'https://github.com/rreno1',
     photoUrl: '',
     resumeUrl: '',
-    email: '',
+    facebook: '',
+    instagram: 'https://www.instagram.com/_.lumor/',
+    email: 'rrenomeronjr@gmail.com',
 };
 
 export const projects = [

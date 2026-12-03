@@ -1,6 +1,13 @@
-import { ArrowUpRight } from 'lucide-react';
+import { Facebook, Instagram, Mail, Github } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import { profile } from '../content';
+
+const socialLinks = [
+    { label: 'Facebook', href: profile.facebook, icon: Facebook },
+    { label: 'Instagram', href: profile.instagram, icon: Instagram },
+    { label: 'Email', href: profile.email ? 'mailto:' + profile.email : '', icon: Mail },
+    { label: 'GitHub', href: profile.github, icon: Github },
+];
 
 export default function Contact() {
     return (
@@ -8,12 +15,23 @@ export default function Contact() {
             <Reveal>
                 <h2>Let’s connect<span className="accent">.</span></h2>
                 <p>{profile.contactMessage}</p>
-                <div className="hero-actions">
-                    <a className="button primary" href={profile.github} target="_blank" rel="noreferrer">
-                        Connect on GitHub <ArrowUpRight size={18} />
-                    </a>
-                    {profile.email && (
-                        <a className="button secondary" href={'mailto:' + profile.email}>Email me</a>
+                <div className="contact-socials" aria-label="Contact and social profiles">
+                    {socialLinks.map(({ label, href, icon: SocialIcon }) =>
+                        href ? (
+                            <a key={label} className="contact-social-icon" href={href}
+                                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                                rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                                aria-label={label === 'Email' ? 'Send me an email' : 'Visit my ' + label + ' profile'}
+                                title={label}>
+                                <SocialIcon size={23} aria-hidden="true" />
+                            </a>
+                        ) : (
+                            <span key={label} className="contact-social-icon" role="img"
+                                aria-label={label + ' (currently inactive)'} aria-disabled="true"
+                                title={label + ' — currently inactive'}>
+                                <SocialIcon size={23} aria-hidden="true" />
+                            </span>
+                        ),
                     )}
                 </div>
             </Reveal>
