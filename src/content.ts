@@ -70,5 +70,26 @@ export const credentials = [
 
 export const reviewEmail = 'rrenomeronjr@gmail.com';
 
-// Publish only genuine reviews with the author's permission.
-export const reviews: { name: string; relationship: string; message: string }[] = [];
+// Temporary fictional reviews for testing. Replace with genuine, consented reviews before launch.
+export const reviews: { name: string; relationship: string; message: string }[] = [
+    {
+        name: 'Sample reviewer 01',
+        relationship: 'Former student · Demo review',
+        message: 'Explains technical concepts clearly and makes challenging topics easier to understand.',
+    },
+    {
+        name: 'Sample reviewer 02',
+        relationship: 'Client · Demo review',
+        message: 'Communicates well and takes the time to understand the requirements of a project.',
+    },
+    {
+        name: 'Sample reviewer 03',
+        relationship: 'Project collaborator · Demo review',
+        message: 'Provides practical guidance throughout development, testing and implementation.',
+    },
+    {
+        name: 'Sample reviewer 04',
+        relationship: 'Colleague · Demo review',
+        message: 'Approaches technical problems thoughtfully and is open to feedback.',
+    },
+];
