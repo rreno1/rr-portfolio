@@ -1,34 +1,23 @@
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
+import PointerCard from '../components/PointerCard';
 import { credentials } from '../content';
 
 export default function Credentials() {
-    const education = credentials.filter(item => item.kind === 'degree');
-    const certificates = credentials.filter(item => item.kind !== 'degree');
-
     return (
         <Section id="credentials" title="Education & credentials">
-            <div className="credentials-layout">
-                <Reveal>
-                    <h3 className="credential-label">Education</h3>
-                    {education.map(item => (
-                        <div className="degree" key={item.title}>
-                            <h4>{item.title}</h4>
-                            <p>{item.issuer}</p>
-                            {item.date && <p>{item.date}</p>}
+            <Reveal className="credentials-layout">
+                {credentials.map(item => (
+                    <PointerCard key={item.title} className={'credential-card ' + item.kind}>
+                        <div className="credential-meta">
+                            <span>{item.label}</span>
+                            <span>{item.date}</span>
                         </div>
-                    ))}
-                </Reveal>
-                <Reveal delay={0.08}>
-                    <h3 className="credential-label">Eligibility & certifications</h3>
-                    {certificates.map(item => (
-                        <div key={item.title} className="certificate-row">
-                            <h4>{item.title}</h4>
-                            <p>{item.issuer}{item.date && ' · ' + item.date}</p>
-                        </div>
-                    ))}
-                </Reveal>
-            </div>
+                        <h3>{item.title}</h3>
+                        <p>{item.issuer}</p>
+                    </PointerCard>
+                ))}
+            </Reveal>
         </Section>
     );
 }

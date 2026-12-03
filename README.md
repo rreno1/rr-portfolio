@@ -26,6 +26,6 @@ GitHub Actions validates the production build. Only pushes to main (or manual ru
 
 The PESO project links to its staging site; visitors should not submit real personal data.
 
-## Scroll walkthrough
+## Cursor interactions
 
-`Walkthrough.tsx` drives the scroll-linked approach and exit of each section. Wide screens pin sections that fit the viewport; narrow screens and long sections remain in normal flow. Reduced-motion preferences disable the depth transitions.
+`WarpGrid.tsx` draws the hero grid using Canvas 2D and only animates while responding to pointer movement. `PointerCard.tsx` supplies pointer offsets to project and qualification cards. Touch and reduced-motion users get a stable layout without pointer effects. The page scrolls normally.
