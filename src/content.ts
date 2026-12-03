@@ -25,6 +25,18 @@ export const projects = [
         status: 'Live staging',
         note: 'Staging preview — please do not submit real personal data.',
     },
+    {
+        id: 'compi',
+        title: 'Compi',
+        category: 'Personal companion',
+        description: 'My personal companion app for keeping track of my daily activities and organizing what I do. Built with a web app and a mobile client that share the same data, with an AI assistant to help manage records.',
+        stack: ['React', 'TypeScript', 'React Native', 'Firebase', 'Gemini'],
+        image: '',
+        imageAlt: '',
+        url: '',
+        status: 'Personal project',
+        note: '',
+    },
 ];
 
 export const skills = [
