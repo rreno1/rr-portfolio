@@ -16,7 +16,7 @@ npm run preview
 - `src/content.ts`: name, bio, projects, skills, experience, credentials, and contact details.
 - `src/sections/`: homepage sections.
 - `src/components/`: reusable navigation, footer, section headings, and reveal animation.
-- `src/hooks/`: theme and smooth scrolling.
+- `src/hooks/`: theme preference. Native CSS handles smooth scrolling.
 - `src/styles/`: global styles, reusable elements, and section layouts.
 - `public/images/`: photographs and project images. Add a portrait here and set `profile.photoUrl` to its relative path in `src/content.ts`.
 
@@ -28,8 +28,16 @@ The PESO project links to its staging site; visitors should not submit real pers
 
 ## Cursor interactions
 
-`WarpGrid.tsx` draws the hero grid using Canvas 2D and only animates while responding to pointer movement. `PointerCard.tsx` supplies pointer offsets to project and qualification cards. Touch users can warp the hero grid with a finger without blocking scrolling. Reduced-motion users get a static grid. The page scrolls normally.
+`WarpGrid.tsx` draws the hero grid with a bounded Canvas 2D buffer and only animates while responding to pointer movement. Touch users can warp it without blocking scrolling. Project and credential hover effects are CSS-only. Reveal animations share an IntersectionObserver. Reduced-motion users get a static grid, and the page scrolls normally.
 
 ## Reviews
 
-Visitors fill out the review form and send the prepared message using their email app. No backend or account is required. After receiving consent, add a genuine testimonial to the reviews array in src/content.ts and commit the change. The review section is hidden until a testimonial is published; two or more reviews scroll in a continuous row. A single review is centered and stationary.
+Visitors fill out the review form and send the prepared message using their email app. No backend or account is required. After receiving consent, append a genuine testimonial to `public/reviews.json` with `name`, `relationship`, and `message` fields, then commit the change. Preserve the reviewer’s original wording. The review section is hidden until a testimonial is published; two or more reviews scroll in a full-width continuous row with manual horizontal scrolling and a Pause/Resume button. The animation stops off-screen or when the document is hidden. A single review is centered and stationary; reduced-motion users can scroll without autoplay.
+
+## Code conventions and performance
+
+- React components use PascalCase; hooks use the `use` prefix; state, refs and handlers use descriptive camelCase names. Shared constants use UPPER_SNAKE_CASE.
+- CSS selectors use descriptive kebab-case; light and dark colors and glass surfaces use shared custom properties.
+- Native browser scrolling, observers and CSS transitions replace animation dependencies. Keep resize measurement out of frame callbacks; cancel animations and disconnect observers on cleanup.
+- Prefer translucent surfaces and selective blur on stationary desktop cards instead of filtering each moving review card.
+- TypeScript rejects unused locals and parameters during the production build.
