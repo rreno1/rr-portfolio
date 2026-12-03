@@ -18,5 +18,10 @@
         "name": "Gian Robles",
         "relationship": "Colleague",
         "message": "For the past few years, I haven’t met anyone who is so passionate about their work. Mr. Ritz is one of the few people who have the strongest work ethic. The way he manages his job is truly impressive."
+    },
+    {
+        "name": "Dexter Mano",
+        "relationship": "CAPSTONE COLLEAGUE",
+        "message": "Your portfolio has great potential! I'd love to see more practical projects that solve real-world problems, especially for businesses, schools, and organizations. Showcase not just the technologies you know, but also what you can build and how your systems can make a difference."
     }
 ]
