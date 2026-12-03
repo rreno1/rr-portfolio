@@ -1,0 +1,19 @@
+import type { ReactNode } from 'react';
+import Reveal from './Reveal';
+
+type SectionProps = {
+    id: string;
+    title: string;
+    children: ReactNode;
+};
+
+export default function Section({ id, title, children }: SectionProps) {
+    return (
+        <section id={id} className="section shell">
+            <Reveal className="section-heading">
+                <h2>{title}</h2>
+            </Reveal>
+            {children}
+        </section>
+    );
+}

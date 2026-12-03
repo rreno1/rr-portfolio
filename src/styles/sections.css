@@ -1,0 +1,354 @@
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+    padding-block: 72px;
+}
+
+.hero-kicker {
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-size: clamp(58px, 7.8vw, 106px);
+    letter-spacing: -.085em;
+    line-height: .92;
+    margin: 12px 0 22px;
+    font-weight: 750;
+}
+
+.hero-tagline {
+    font-size: clamp(20px, 2.7vw, 29px);
+    line-height: 1.3;
+    letter-spacing: -.035em;
+    font-weight: 550;
+}
+
+.hero-description {
+    max-width: 450px;
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.hero-photo-frame {
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 440px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Shared sections */
+.section, .contact {
+    border-top: 1px solid var(--line);
+    padding-block: 58px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2, .contact h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 650;
+    letter-spacing: -.05em;
+    line-height: 1.05;
+}
+
+.large-copy {
+    max-width: 730px;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.55;
+    letter-spacing: -.025em;
+}
+
+/* Projects */
+.project-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.project-image {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    min-height: 300px;
+    background: var(--surface2);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transition: transform .45s;
+}
+
+.project-image:hover img {
+    transform: scale(1.035);
+}
+
+.image-link {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    background: var(--bg);
+    border-radius: 50%;
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    padding: clamp(24px, 4vw, 45px);
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.status {
+    background: var(--surface2);
+    border-radius: 20px;
+    padding: 4px 9px;
+    color: var(--text);
+}
+
+.project-info h3 {
+    font-size: 36px;
+    letter-spacing: -.05em;
+    line-height: 1.1;
+}
+
+.project-info p, .timeline-item p, .contact p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.project-info .staging-note {
+    font-size: 12px;
+}
+
+/* Skills and credentials */
+.skills-grid, .credential-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.skill-card, .credential-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    padding: 23px;
+    gap: 13px;
+}
+
+.skill-card {
+    flex-direction: column;
+    transition: border-color .25s;
+}
+
+.skill-card:hover {
+    border-color: var(--accent);
+}
+
+.skill-card svg, .credential-card svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.skill-card h3, .timeline-item h3 {
+    font-size: 20px;
+    font-weight: 620;
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+.skill-card .tags {
+    margin-top: auto;
+}
+
+.credential-grid {
+    gap: 12px;
+}
+
+.credential-card {
+    align-items: flex-start;
+    border-radius: 10px;
+    padding: 22px;
+    gap: 15px;
+}
+
+.credential-card h3 {
+    font-size: 16px;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+.credential-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Experience */
+.timeline {
+    border-top: 1px solid var(--line);
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 30px;
+    border-bottom: 1px solid var(--line);
+    padding: 22px 0;
+}
+
+.timeline-period {
+    color: var(--muted);
+    font-size: 13px;
+    padding-top: 6px;
+}
+
+.timeline-item h3 {
+    font-size: 21px;
+}
+
+.timeline-item p {
+    max-width: 650px;
+}
+
+.organization {
+    display: block;
+    color: var(--accent);
+    font-size: 14px;
+    margin: 7px 0 12px;
+}
+
+/* Contact */
+.contact {
+    padding-block: 64px;
+}
+
+.contact h2 {
+    font-size: clamp(38px, 5vw, 64px);
+    letter-spacing: -.065em;
+    max-width: 900px;
+    margin: 17px 0 20px;
+}
+
+.contact p {
+    max-width: 480px;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 48px;
+    }
+
+    .hero h1 {
+        font-size: clamp(54px, 11vw, 88px);
+    }
+
+    .hero-photo-frame {
+        width: min(100%, 380px);
+        max-height: 380px;
+    }
+
+    .section {
+        padding-block: 42px;
+    }
+
+    .project-card {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+    }
+
+    .project-info {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding-block: 35px 40px;
+    }
+
+    .hero h1 {
+        font-size: clamp(49px, 11vw, 70px);
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-photo-frame {
+        max-height: 320px;
+    }
+
+    .section {
+        padding-block: 36px;
+    }
+
+    .skills-grid, .credential-grid, .timeline-item {
+        grid-template-columns: 1fr;
+    }
+
+    .project-info, .skill-card {
+        padding: 22px;
+    }
+
+    .timeline-item {
+        gap: 12px;
+    }
+
+    .timeline-period {
+        padding: 0;
+    }
+
+    .contact {
+        padding-block: 42px;
+    }
+}
