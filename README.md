@@ -5,7 +5,7 @@ Personal portfolio of Romulo Ritz R. Renomeron Jr. A static, single-page React a
 ## Local development
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview
