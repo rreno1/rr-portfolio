@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
-import { motion, useScroll } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { profile } from '../content';
 import useTheme from '../hooks/useTheme';
 
-const links = [
+const navigationLinks = [
     { id: 'about', label: 'About' },
     { id: 'work', label: 'Work' },
     { id: 'experience', label: 'Experience' },
@@ -14,7 +13,44 @@ const links = [
 export default function Navbar() {
     const { theme, toggleTheme } = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
-    const { scrollYProgress } = useScroll();
+    const scrollProgressRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const progressBar = scrollProgressRef.current;
+        if (!progressBar) return;
+        let animationFrame = 0;
+        let scrollableHeight = 0;
+
+        function updateProgress() {
+            animationFrame = 0;
+            const progress = scrollableHeight > 0
+                ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+                : 0;
+            progressBar!.style.transform = `scaleX(${progress})`;
+        }
+
+        function scheduleProgressUpdate() {
+            if (!animationFrame) animationFrame = requestAnimationFrame(updateProgress);
+        }
+
+        function measurePage() {
+            scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scheduleProgressUpdate();
+        }
+
+        const pageObserver = new ResizeObserver(measurePage);
+        pageObserver.observe(document.body);
+        window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
+        window.addEventListener('resize', measurePage, { passive: true });
+        measurePage();
+
+        return () => {
+            cancelAnimationFrame(animationFrame);
+            pageObserver.disconnect();
+            window.removeEventListener('scroll', scheduleProgressUpdate);
+            window.removeEventListener('resize', measurePage);
+        };
+    }, []);
 
     useEffect(() => {
         if (!menuOpen) return;
@@ -29,7 +65,7 @@ export default function Navbar() {
 
     return (
         <>
-            <motion.div className="progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
+            <div ref={scrollProgressRef} className="progress" aria-hidden="true" />
             <header className="header">
                 <nav className="nav shell" aria-label="Main navigation">
                     <a className="wordmark" href="#top" aria-label={profile.displayName + ' home'}>
@@ -37,7 +73,7 @@ export default function Navbar() {
                     </a>
 
                     <div className="nav-links">
-                        {links.map(link => (
+                        {navigationLinks.map(link => (
                             <a key={link.id} href={'#' + link.id}>{link.label}</a>
                         ))}
                     </div>
@@ -52,7 +88,7 @@ export default function Navbar() {
                         </button>
                         <button
                             className="icon-button mobile-menu"
-                            onClick={() => setMenuOpen(!menuOpen)}
+                            onClick={() => setMenuOpen(isOpen => !isOpen)}
                             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                             aria-expanded={menuOpen}
                             aria-controls="mobile-links"
@@ -62,7 +98,7 @@ export default function Navbar() {
                     </div>
 
                     <div id="mobile-links" className="mobile-links" hidden={!menuOpen}>
-                        {links.map(link => (
+                        {navigationLinks.map(link => (
                             <a key={link.id} href={'#' + link.id} onClick={() => setMenuOpen(false)}>
                                 {link.label}
                             </a>
