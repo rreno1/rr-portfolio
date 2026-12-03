@@ -29,8 +29,8 @@ export const skills = [
   {title:'Data & automation',description:'Designing relational data and using AI-assisted workflows to plan, implement and test solutions.',items:['MySQL','SQL','AI-assisted development & testing','n8n']}
 ];
 export const experience = [
-  {title:'IT Instructor',organization:'MLG College of Learning Inc.',period:'Jun – Nov 2026',description:'Taught computing, computer systems servicing, media literacy and graphic design.'},
-  {title:'Freelance Programmer & Technical Adviser',organization:'Independent capstone development engagements',period:'2026 – Present',description:'Develop software from documented capstone requirements and provide technical guidance throughout implementation and testing.'}
+  {title:'Freelance Programmer & Technical Adviser',organization:'Independent capstone development engagements',period:'2026 – Present',description:'Develop software from documented capstone requirements and provide technical guidance throughout implementation and testing.'},
+  {title:'IT Instructor',organization:'MLG College of Learning Inc.',period:'Jun – Nov 2026',description:'Taught computing, computer systems servicing, media literacy and graphic design.'}
 ];
 export const credentials = [
   {title:'BS Information Technology',issuer:'MLG College of Learning Inc.',date:'2026'},
