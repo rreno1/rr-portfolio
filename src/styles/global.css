@@ -66,6 +66,14 @@ main {
     overflow-x: clip;
 }
 
+/* Static repeating artwork begins below the interactive hero grid. */
+.portfolio-content {
+    background-image: url('/images/it-pattern.svg');
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 288px 288px;
+}
+
 h1, h2, h3, p {
     margin: 0;
 }

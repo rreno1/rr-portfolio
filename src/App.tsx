@@ -15,13 +15,15 @@ export default function App() {
             <Navbar />
             <main id="main">
                 <Hero />
-                <About />
-                <Projects />
-                <Experience />
-                <ReviewCarousel />
-                <Credentials />
-                <LeaveReview />
-                <Contact />
+                <div className="portfolio-content">
+                    <About />
+                    <Projects />
+                    <Experience />
+                    <ReviewCarousel />
+                    <Credentials />
+                    <LeaveReview />
+                    <Contact />
+                </div>
             </main>
             <Footer />
         </>
