@@ -16,9 +16,12 @@ export function Testimonials() {
     const [paused, setPaused] = useState(false);
     const [reviews, setReviews] = useState<Review[]>([]);
     const reviewWindow = useRef<HTMLDivElement>(null);
+    const [viewportWidth, setViewportWidth] = useState(0);
     const reducedMotion = useReducedMotion();
     const scrolling = reviews.length > 1;
-    const copies = scrolling ? Math.ceil(4 / reviews.length) : 1;
+    // Keep a complete loop wider than the viewport, including ultrawide displays.
+    const minimumCards = Math.max(4, Math.ceil(viewportWidth / 316) + 1);
+    const copies = scrolling ? Math.ceil(minimumCards / reviews.length) : 1;
 
     useEffect(() => {
         const controller = new AbortController();
@@ -32,6 +35,16 @@ export function Testimonials() {
             .catch(() => { /* Leave the section hidden if review data is unavailable. */ });
         return () => controller.abort();
     }, []);
+    useEffect(() => {
+        const viewport = reviewWindow.current;
+        if (!viewport) return;
+        const measure = () => setViewportWidth(viewport.clientWidth);
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(viewport);
+        return () => observer.disconnect();
+    }, [reviews.length]);
+
     useEffect(() => {
         const viewport = reviewWindow.current;
         if (!viewport || !scrolling || paused || reducedMotion) return;
@@ -63,7 +76,7 @@ export function Testimonials() {
                     ? repeat.getBoundingClientRect().left - first.getBoundingClientRect().left
                     : 0;
                 if (loopWidth > 0 && viewport!.scrollWidth - viewport!.clientWidth >= loopWidth) {
-                    position = (position + elapsed * loopWidth / 65000) % loopWidth;
+                    position = (position + elapsed * 0.02) % loopWidth;
                     viewport!.scrollLeft = position;
                     lastWritten = viewport!.scrollLeft;
                 }
