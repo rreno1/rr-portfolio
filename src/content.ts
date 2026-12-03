@@ -13,12 +13,12 @@ export const projects = [{
   id: 'peso',
   title: 'PESO Hilongos',
   category: 'Employment services · Digital public service',
-  description: 'An employment portal for the Public Employment Service Office of the Municipality of Hilongos, Leyte, designed to support job seekers and employment-service workflows.',
+  description: 'An employment portal for the Public Employment Service Office of the Municipality of Hilongos, Leyte, designed to support job seekers and employment-service workflows. The linked site is a staging preview for evaluation; please do not submit real personal data.',
   role: 'Systems development and technical guidance',
   stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
   features: ['Employment portal', 'Role-based workflows', 'Structured data management'],
-  url: '',
-  status: 'MVP'
+  url: 'https://pesohilongos.com',
+  status: 'Live staging'
 }];
 export const skills = [
   {title:'Systems development',description:'Building maintainable web applications from database design through interface implementation.',items:['Laravel','PHP','React','TypeScript','HTML & CSS']},
