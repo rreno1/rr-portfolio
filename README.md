@@ -1,20 +1,27 @@
 # RR Portfolio
 
-Personal portfolio for Romulo Ritz Renomeron Jr. Built with React, TypeScript, Vite, Tailwind CSS, Motion and Lenis.
+Personal portfolio of Romulo Ritz R. Renomeron Jr. A static, single-page React and TypeScript site, styled with CSS and hosted on GitHub Pages.
 
 ## Local development
 
 ```sh
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview
 ```
 
-## GitHub Pages
+## Where to edit
 
-In Settings → Pages, select GitHub Actions as the source. The workflow builds and publishes the dist directory on pushes to main. The Vite base path is relative so the site works under the repository path and a custom domain. Configure ritzreno.online in Pages settings only after DNS is ready. Keep HTTPS enabled.
+- `src/content.ts`: name, bio, projects, skills, experience, credentials, and contact details.
+- `src/sections/`: homepage sections.
+- `src/components/`: reusable navigation, footer, section headings, and reveal animation.
+- `src/hooks/`: theme and smooth scrolling.
+- `src/styles/`: global styles, reusable elements, and section layouts.
+- `public/images/`: photographs and project images. Add a portrait here and set `profile.photoUrl` to its relative path in `src/content.ts`.
 
-## Content
+## Deployment
 
-Edit src/content.ts to update portfolio text, add project links or include a public résumé. PESO is the only featured project. Confirm public launch approval and a public URL before adding a live demo link; do not expose private repository contents or personal data.
+GitHub Actions validates the production build. Only pushes to main (or manual runs on main) publish to GitHub Pages. The custom domain is ritzreno.online. Keep the Pages source set to GitHub Actions.
+
+The PESO project links to its staging site; visitors should not submit real personal data.
