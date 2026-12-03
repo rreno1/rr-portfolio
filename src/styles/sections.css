@@ -176,6 +176,11 @@
     transition: transform .3s ease-out;
 }
 
+/* Keep the interviewee visible in the portrait-oriented PESO cover. */
+.project-image img[src$="/peso-homepage.jpg"] {
+    object-position: 5% 36%;
+}
+
 .project-card::after {
     content: '';
     position: absolute;
