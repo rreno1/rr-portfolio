@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1080" role="img" aria-label="Compi brand artwork">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183f34"/><stop offset="1" stop-color="#10241f"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#5CE0BE" stop-opacity=".22"/><stop offset="1" stop-color="#5CE0BE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h800v1080H0z"/>
+  <circle cx="400" cy="280" r="380" fill="url(#glow)"/>
+  <g fill="none" stroke="#5CE0BE" stroke-opacity=".12" stroke-width="1.5">
+    <circle cx="400" cy="280" r="195"/><circle cx="400" cy="280" r="250"/><circle cx="400" cy="280" r="310"/><circle cx="400" cy="280" r="375"/>
+  </g>
+  <g transform="translate(244 124) scale(.61)">
+<rect width="512" height="512" rx="112" fill="#1F201D"/>
+  <circle cx="256" cy="256" r="154" fill="#07846B"/>
+  <circle cx="256" cy="256" r="122" fill="#5CE0BE"/>
+  <path d="M318 181c-22-18-49-27-79-27-69 0-121 50-121 112s52 112 121 112c31 0 59-9 81-28l-34-42c-12 10-28 15-45 15-35 0-61-24-61-57s26-57 61-57c17 0 32 5 44 15l33-43Z" fill="#083B33"/>
+  </g>
+</svg>
