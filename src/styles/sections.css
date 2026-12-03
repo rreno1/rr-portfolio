@@ -374,6 +374,11 @@
 }
 
 /* Reviews */
+#reviews .review-window {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+}
+
 .review-window {
     overflow-x: auto;
     overflow-y: hidden;
