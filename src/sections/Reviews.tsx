@@ -80,7 +80,7 @@ export function LeaveReview() {
                         <span>I agree to have my name and review published after approval.</span>
                     </label>
                     <button className="button primary" type="submit">Send review via email</button>
-                    <p className="review-note">This opens your email app with a prepared message. Send it from there, or email <a href={'mailto:' + reviewEmail}>{reviewEmail}</a> directly.</p>
+                    <p className="review-note">Your email app will open with the recipient and review already filled in. Simply send the prepared message.</p>
                 </form>
             </Reveal>
         </Section>
