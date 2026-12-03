@@ -66,12 +66,28 @@ main {
     overflow-x: clip;
 }
 
-/* Static repeating artwork begins below the interactive hero grid. */
+/* Keep the pattern stationary below the hero without fixed-background mobile quirks. */
 .portfolio-content {
-    background-image: url('/images/it-pattern.svg');
-    background-repeat: repeat;
-    background-position: center top;
-    background-size: 288px 288px;
+    display: grid;
+    isolation: isolate;
+}
+
+.portfolio-content::before {
+    content: '';
+    grid-area: 1 / 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background: url('/images/it-pattern.svg') repeat center top / 288px 288px;
+}
+
+.portfolio-sections {
+    grid-area: 1 / 1;
+    min-width: 0;
 }
 
 h1, h2, h3, p {

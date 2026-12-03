@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" viewBox="0 0 288 288" fill="none">
-  <g stroke="#87958b" stroke-opacity=".16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#87958b" stroke-opacity=".065" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
     <!-- Source code -->
     <g transform="translate(24 23)">
       <path d="m9 5-8 9 8 9M24 5l8 9-8 9M20 1l-8 26"/>
@@ -50,7 +50,7 @@
       <path d="M6 6h1M6 23h1M14 6h11M14 23h11"/>
     </g>
   </g>
-  <g fill="#87958b" opacity=".10">
+  <g fill="#87958b" opacity=".04">
     <circle cx="87" cy="83" r="1.5"/><circle cx="190" cy="75" r="1.5"/>
     <circle cx="83" cy="192" r="1.5"/><circle cx="182" cy="186" r="1.5"/>
     <circle cx="270" cy="181" r="1.5"/>

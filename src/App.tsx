@@ -16,13 +16,15 @@ export default function App() {
             <main id="main">
                 <Hero />
                 <div className="portfolio-content">
-                    <About />
-                    <Projects />
-                    <Experience />
-                    <ReviewCarousel />
-                    <Credentials />
-                    <LeaveReview />
-                    <Contact />
+                    <div className="portfolio-sections">
+                        <About />
+                        <Projects />
+                        <Experience />
+                        <ReviewCarousel />
+                        <Credentials />
+                        <LeaveReview />
+                        <Contact />
+                    </div>
                 </div>
             </main>
             <Footer />
