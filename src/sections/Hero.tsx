@@ -1,10 +1,11 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import Walkthrough from '../components/Walkthrough';
 import { profile } from '../content';
 
 export default function Hero() {
     return (
-        <section id="top" className="hero shell">
+        <Walkthrough id="top" className="hero shell">
             <div>
                 <Reveal>
                     <p className="hero-kicker">{profile.fullName}</p>
@@ -34,6 +35,6 @@ export default function Hero() {
                     <img src={profile.photoUrl} alt={profile.fullName} width="720" height="900" />
                 )}
             </Reveal>
-        </section>
+        </Walkthrough>
     );
 }

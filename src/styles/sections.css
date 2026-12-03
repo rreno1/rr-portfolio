@@ -374,3 +374,47 @@
         padding-block: 42px;
     }
 }
+
+/* Scroll-driven walkthrough */
+.walkthrough {
+    position: relative;
+}
+
+.walkthrough[data-pinned="true"] {
+    min-height: 145svh;
+}
+
+.walkthrough[data-pinned="true"] .walkthrough-stage {
+    position: sticky;
+    top: 73px;
+    min-height: calc(100svh - 73px);
+    display: flex;
+    align-items: center;
+}
+
+.walkthrough[data-pinned="true"] .section,
+.walkthrough[data-pinned="true"] .contact {
+    border-top: 0;
+}
+
+#contact[data-pinned="true"] {
+    min-height: calc(100svh - 73px);
+}
+
+.scene-content {
+    transform-origin: center;
+}
+
+/* Preserve readable, stationary content during keyboard navigation. */
+.scene-content:has(:focus-visible) {
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+.hero-photo-frame, .project-card {
+    box-shadow: var(--depth-shadow);
+}
+
+.hero h1, .section-heading h2, .contact h2 {
+    text-shadow: var(--text-shadow);
+}

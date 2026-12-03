@@ -25,3 +25,7 @@ npm run preview
 GitHub Actions validates the production build. Only pushes to main (or manual runs on main) publish to GitHub Pages. The custom domain is ritzreno.online. Keep the Pages source set to GitHub Actions.
 
 The PESO project links to its staging site; visitors should not submit real personal data.
+
+## Scroll walkthrough
+
+`Walkthrough.tsx` drives the scroll-linked approach and exit of each section. Wide screens pin sections that fit the viewport; narrow screens and long sections remain in normal flow. Reduced-motion preferences disable the depth transitions.
