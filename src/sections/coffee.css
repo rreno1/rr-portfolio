@@ -25,7 +25,6 @@
 }
 
 .coffee-label svg { color: var(--accent); }
-.coffee-amount { color: var(--muted); white-space: nowrap; }
 .coffee-wallets { gap: 2px; }
 
 .coffee-icon, .coffee-close {
@@ -42,19 +41,18 @@
     cursor: pointer;
 }
 
-.coffee-icon span {
-    display: grid;
-    place-items: center;
-    width: 27px;
-    height: 27px;
-    border-radius: 50%;
-    background: #087844;
-    color: #fff;
-    line-height: 1;
-    font: 800 18px/1 system-ui, sans-serif;
+/* Wordmarks from the Maya and MariBank websites; keep their native colors. */
+.coffee-icon {
+    padding-inline: 7px;
+    border-radius: 9px;
 }
-
-.coffee-icon[data-wallet="maribank"] span { background: #b64b08; }
+.coffee-brand-logo {
+    display: block;
+    width: 51px;
+    height: 22px;
+    object-fit: contain;
+}
+.coffee-icon[data-wallet="maribank"] .coffee-brand-logo { width: 78px; }
 .coffee-icon:hover, .coffee-close:hover { background: var(--line); }
 
 .coffee-dialog {
@@ -97,3 +95,11 @@
 }
 
 .coffee-save:hover { background: var(--line); }
+
+@media (max-width: 400px) {
+    .coffee-strip { column-gap: 6px; padding-inline: 4px; }
+    .coffee-label { font-size: .8125rem; gap: 5px; }
+    .coffee-icon { padding-inline: 5px; }
+    .coffee-brand-logo { width: 41px; }
+    .coffee-icon[data-wallet="maribank"] .coffee-brand-logo { width: 64px; }
+}
