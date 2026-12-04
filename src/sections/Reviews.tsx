@@ -59,7 +59,7 @@ export function ReviewCarousel() {
                                 <h2 id="review-dialog-title">{selected.name}</h2>
                                 <p>{selected.relationship}</p>
                             </div>
-                            <button className="icon-button" type="button" aria-label="Close review"
+                            <button className="review-dialog-close" type="button" aria-label="Close review"
                                 onClick={() => dialogRef.current?.close()}>
                                 <X size={20} aria-hidden="true" />
                             </button>
