@@ -73,8 +73,8 @@
 
 /* Fixed-height homepage previews; full reviews keep their natural height. */
 .review-card.review-preview {
-    height: 232px;
-    min-height: 232px;
+    height: 300px;
+    min-height: 300px;
     padding: 20px;
     gap: 12px;
     color: var(--text);
@@ -86,7 +86,7 @@
 .review-preview-message {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 7;
     overflow: hidden;
     line-height: 1.6;
     text-overflow: ellipsis;
