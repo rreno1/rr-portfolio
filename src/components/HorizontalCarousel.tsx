@@ -7,12 +7,13 @@ const CAROUSEL_GAP = 16;
 type CarouselProps<Item> = {
     items: readonly Item[];
     label: string;
+    paused?: boolean;
     getItemKey: (item: Item) => string;
     renderItem: (item: Item, isDuplicate: boolean) => ReactNode;
 };
 
 export default function HorizontalCarousel<Item>({
-    items, label, getItemKey, renderItem,
+    items, label, getItemKey, renderItem, paused = false,
 }: CarouselProps<Item>) {
     const viewportRef = useRef<HTMLDivElement>(null);
     const firstGroupRef = useRef<HTMLDivElement>(null);
@@ -55,7 +56,7 @@ export default function HorizontalCarousel<Item>({
     useEffect(() => {
         const viewport = viewportRef.current;
         const loopWidth = layout.loopWidth;
-        if (!viewport || !canAutoplay || !loopWidth) return;
+        if (!viewport || !canAutoplay || !loopWidth || paused) return;
 
         let animationFrame = 0;
         let lastFrameTime = 0;
@@ -214,7 +215,7 @@ export default function HorizontalCarousel<Item>({
             window.removeEventListener('blur', handleWindowBlur);
             document.removeEventListener('visibilitychange', updateAnimation);
         };
-    }, [canAutoplay, layout.loopWidth]);
+    }, [canAutoplay, layout.loopWidth, paused]);
 
     if (!items.length) return null;
 
