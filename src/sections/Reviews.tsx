@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Maximize2, X } from 'lucide-react';
 import HorizontalCarousel from '../components/HorizontalCarousel';
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
@@ -44,7 +44,7 @@ export function ReviewCarousel() {
                         <span className="review-preview-footer">
                             <strong>{review.name}</strong>
                             <span className="review-preview-relationship">{review.relationship}</span>
-                            <span className="review-preview-link">Read full review <ArrowRight size={14} aria-hidden="true" /></span>
+                            <span className="review-preview-icon" aria-hidden="true"><Maximize2 size={18} /></span>
                         </span>
                     </button>
                 )}
