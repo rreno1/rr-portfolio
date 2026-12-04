@@ -52,6 +52,18 @@ export const projects = [
         note: '',
     },
     {
+        id: 'tabo',
+        title: 'Tabo',
+        category: 'Local food ordering',
+        description: 'A mobile-first marketplace for ordering from neighborhood food shops. Customers browse menus and order for pickup or shop-managed delivery.',
+        stack: ['JavaScript', 'HTML & CSS', 'Supabase'],
+        image: './images/tabo-cover.svg',
+        imageAlt: 'Illustration of a neighborhood food stall with a striped awning',
+        url: 'https://github.com/rreno1/tabo',
+        status: 'Ongoing project',
+        note: '',
+    },
+    {
         id: 'ritz-capstone-hub',
         title: 'Ritz Capstone Hub',
         category: 'Capstone advisory management',
