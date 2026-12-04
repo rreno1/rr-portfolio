@@ -1,0 +1,99 @@
+.coffee-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    row-gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 26px auto 0;
+    padding: 4px 10px 4px 15px;
+    border-block-start: 1px solid var(--line);
+    color: var(--text);
+}
+
+.coffee-label, .coffee-wallets {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.coffee-label {
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.coffee-label svg { color: var(--accent); }
+.coffee-amount { color: var(--muted); white-space: nowrap; }
+.coffee-wallets { gap: 2px; }
+
+.coffee-icon, .coffee-close {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.coffee-icon span {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #087844;
+    color: #fff;
+    line-height: 1;
+    font: 800 18px/1 system-ui, sans-serif;
+}
+
+.coffee-icon[data-wallet="maribank"] span { background: #b64b08; }
+.coffee-icon:hover, .coffee-close:hover { background: var(--line); }
+
+.coffee-dialog {
+    width: min(390px, calc(100% - 28px));
+    max-height: calc(100% - 28px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.coffee-dialog::backdrop { background: rgb(0 0 0 / .68); }
+
+.coffee-dialog-body {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 22px 18px;
+}
+
+.coffee-dialog-body h3 { margin: 4px 40px; font-size: 1.25rem; }
+.coffee-dialog-body img { display: block; width: min(100%, 280px); height: auto; border-radius: 10px; }
+.coffee-dialog-body p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.coffee-close { position: absolute; top: 6px; right: 6px; }
+
+.coffee-save {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.coffee-save:hover { background: var(--line); }

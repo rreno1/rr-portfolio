@@ -1,5 +1,6 @@
 import { Facebook, Instagram, Mail, Github } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import CoffeeStrip from './CoffeeStrip';
 import { profile } from '../content';
 
 const socialLinks = [
@@ -34,6 +35,7 @@ export default function Contact() {
                         ),
                     )}
                 </div>
+                <CoffeeStrip />
             </Reveal>
         </section>
     );
