@@ -33,7 +33,7 @@ export const projects = [
         category: 'Personal companion',
         description: 'My personal companion app for managing everyday life in one place. I use it to track my finances, manage household inventory, save recipes, and organize my daily activities and tasks. It includes an AI assistant to help manage records, and the web app is also available for others to use.',
         stack: ['React', 'TypeScript', 'React Native', 'Firebase', 'Gemini'],
-        image: './images/compi-cover.svg',
+        image: './images/compi-monochrome-cover.svg',
         imageAlt: 'White Compi companion logo on a black background',
         url: 'https://mi-compi.web.app',
         status: 'Live web app',
