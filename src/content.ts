@@ -59,7 +59,7 @@ export const projects = [
         stack: ['JavaScript', 'HTML & CSS', 'Supabase'],
         image: './images/tabo-cover.svg',
         imageAlt: 'Illustration of a neighborhood food stall with a striped awning',
-        url: 'https://github.com/rreno1/tabo',
+        url: 'https://tabo-web-pi.vercel.app/',
         status: 'Ongoing project',
         note: '',
     },
