@@ -9,6 +9,8 @@
     --glass-surface: rgba(23, 26, 24, .72);
     --glass-highlight: rgba(235, 244, 238, .04);
     --glass-border: rgba(205, 216, 208, .12);
+    --card-radius: 24px;
+    --card-shadow: inset 0 1px 0 var(--glass-highlight);
     --surface: #141715;
     --text: #e9ebe8;
     --muted: #a0a5a0;
@@ -147,19 +149,25 @@ img, svg {
     }
 }
 
-/* The same translucent surface is shared by all non-image cards. */
-.skill-row, .credential-card, .review-card, .review-form {
-    background: linear-gradient(145deg, var(--glass-highlight), transparent 75%), var(--glass-surface);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
+/* Shared frosted surfaces across both portfolio pages. */
+.skill-row, .credential-card, .review-card, .review-form, .contact-social-icon, .review-dialog {
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
 }
 
-/* Blur only stationary surfaces; avoid individual backdrop filters on scrolling cards. */
-@supports (backdrop-filter: blur(8px)) {
-    @media (min-width: 601px) {
-        .skill-row, .credential-card, .review-form {
-            backdrop-filter: blur(8px);
-        }
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+    .skill-row, .credential-card, .review-card, .review-form, .contact-social-icon, .review-dialog {
+        background: linear-gradient(145deg, var(--glass-highlight), transparent 80%), var(--glass-surface);
+        -webkit-backdrop-filter: blur(20px) saturate(125%);
+        backdrop-filter: blur(20px) saturate(125%);
+    }
+
+    /* Lighter blur for continuously moving review cards. */
+    .review-card.review-preview {
+        -webkit-backdrop-filter: blur(8px) saturate(115%);
+        backdrop-filter: blur(8px) saturate(115%);
     }
 }
 
