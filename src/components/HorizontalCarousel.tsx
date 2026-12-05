@@ -8,12 +8,14 @@ type CarouselProps<Item> = {
     items: readonly Item[];
     label: string;
     paused?: boolean;
+    autoplayPixelsPerMs?: number;
     getItemKey: (item: Item) => string;
     renderItem: (item: Item, isDuplicate: boolean) => ReactNode;
 };
 
 export default function HorizontalCarousel<Item>({
     items, label, getItemKey, renderItem, paused = false,
+    autoplayPixelsPerMs = AUTOPLAY_PIXELS_PER_MS,
 }: CarouselProps<Item>) {
     const viewportRef = useRef<HTMLDivElement>(null);
     const firstGroupRef = useRef<HTMLDivElement>(null);
@@ -100,7 +102,7 @@ export default function HorizontalCarousel<Item>({
             }
 
             if (timestamp >= manualScrollUntil) {
-                scrollPosition = (scrollPosition + elapsed * AUTOPLAY_PIXELS_PER_MS) % loopWidth;
+                scrollPosition = (scrollPosition + elapsed * autoplayPixelsPerMs) % loopWidth;
                 viewport!.scrollLeft = scrollPosition;
                 lastWrittenPosition = viewport!.scrollLeft;
             }
@@ -215,7 +217,7 @@ export default function HorizontalCarousel<Item>({
             window.removeEventListener('blur', handleWindowBlur);
             document.removeEventListener('visibilitychange', updateAnimation);
         };
-    }, [canAutoplay, layout.loopWidth, paused]);
+    }, [autoplayPixelsPerMs, canAutoplay, layout.loopWidth, paused]);
 
     if (!items.length) return null;
 

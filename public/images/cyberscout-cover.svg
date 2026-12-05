@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="terrain" cx="65%" cy="30%" r="90%">
+      <stop stop-color="#21483d"/>
+      <stop offset="1" stop-color="#0a1918"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" stroke="#95c4b1" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <path fill="url(#terrain)" d="M0 0h1200v750H0z"/>
+  <path fill="url(#grid)" d="M0 0h1200v750H0z"/>
+  <g stroke="#91c6a5" stroke-opacity=".36" stroke-width="2">
+    <path d="M-45 293C128 108 328 86 461 177s240 80 351-19S1051 13 1250 86"/>
+    <path d="M-45 331C130 151 314 124 449 213s246 87 379-26S1072 48 1250 126"/>
+    <path d="M-45 375C116 193 292 160 434 247s261 97 405-23S1083 84 1250 166"/>
+    <path d="M-45 420C101 238 290 194 421 280s278 106 432-20 227-132 397-55"/>
+    <path d="M-45 468C99 289 280 225 404 313s288 112 458-15 236-129 388-54"/>
+    <path d="M1250 384c-189-66-247-9-386 85S541 604 416 491 198 408-45 598"/>
+    <path d="M1250 428c-165-71-253 3-385 83S546 646 405 536 204 445-45 647"/>
+    <path d="M1250 476c-164-76-246-4-375 77S553 686 400 576 191 486-45 689"/>
+    <path d="M1250 522c-163-68-231-14-361 70S559 734 388 612 190 531-45 730"/>
+  </g>
+  <g stroke="#b8d8c7" stroke-opacity=".32" stroke-width="4" stroke-linecap="round">
+    <path d="m224 455 157-143 95 32 81 17 173-130 116 14 106-77"/>
+    <path d="m381 312 52-77-11-78m308 74 34-69 86-48"/>
+    <path d="m476 344-29 63 38 42 128 38m233-242 46 82 95 26 41 63"/>
+  </g>
+  <path d="m224 455 157-143 95 32 81 17 173-130 116 14 106-77" stroke="#15382e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m224 455 157-143 95 32 81 17 173-130 116 14 106-77" stroke="#c8f489" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="224" cy="455" r="11" fill="#112820" stroke="#c8f489" stroke-width="4"/>
+  <circle cx="952" cy="168" r="31" fill="#c8f489" fill-opacity=".17" stroke="#c8f489" stroke-opacity=".5" stroke-width="2"/>
+  <circle cx="952" cy="168" r="12" fill="#c8f489" stroke="#122b23" stroke-width="4"/>
+  <g transform="translate(139 136)">
+    <circle r="38" stroke="#aacebb" stroke-opacity=".5" stroke-width="2"/>
+    <path d="m0-27 12 37-12-6-12 6z" fill="#c8f489"/>
+  </g>
+</svg>

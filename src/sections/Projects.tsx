@@ -6,7 +6,7 @@ import { projects } from '../content';
 export default function Projects() {
     return (
         <Section id="work" title="Selected work" fullWidth>
-            <HorizontalCarousel items={projects} label="Projects"
+            <HorizontalCarousel items={projects} label="Projects" autoplayPixelsPerMs={0.025}
                 getItemKey={project => project.id}
                 renderItem={(project, isDuplicate) => (
                     <article className="project-card">
