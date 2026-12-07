@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import WarpGrid from '../components/WarpGrid';
 import { profile } from '../content';
@@ -16,11 +16,11 @@ export default function Hero() {
                 <p className="hero-tagline">{profile.title}</p>
                 <p className="hero-description">{profile.intro}</p>
                 <div className="hero-actions">
-                    <a className="button primary" href="#contact">
-                        Contact me <ArrowUpRight size={18} />
+                    <a className="button primary" href="#work">
+                        Explore my work <ArrowUpRight size={18} />
                     </a>
-                    <a className="button secondary" href={profile.github} target="_blank" rel="noreferrer">
-                        <Github size={18} /> GitHub
+                    <a className="button secondary" href="#contact">
+                        <Mail size={18} aria-hidden="true" /> Contact me
                     </a>
                     {profile.resumeUrl && (
                         <a className="button secondary" href={profile.resumeUrl}>Résumé</a>
