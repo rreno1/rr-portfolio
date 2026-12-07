@@ -169,6 +169,19 @@
     transition: transform .3s ease-out;
 }
 
+/* Position the full CyberScout wordmark above the card copy. */
+.project-image:has(img[src$="/cyberscout-logo.png"]) {
+    background: #000;
+    display: grid;
+    grid-template-rows: 200px;
+    place-items: center;
+}
+
+.project-image img[src$="/cyberscout-logo.png"] {
+    width: 70%;
+    height: auto;
+}
+
 /* Keep the interviewee visible in the portrait-oriented PESO cover. */
 .project-image img[src$="/peso-homepage.jpg"] {
     object-position: 5% 36%;
