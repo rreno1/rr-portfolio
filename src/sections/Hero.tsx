@@ -16,8 +16,8 @@ export default function Hero() {
                 <p className="hero-tagline">{profile.title}</p>
                 <p className="hero-description">{profile.intro}</p>
                 <div className="hero-actions">
-                    <a className="button primary" href="#work">
-                        Explore my work <ArrowUpRight size={18} />
+                    <a className="button primary" href="#contact">
+                        Contact me <ArrowUpRight size={18} />
                     </a>
                     <a className="button secondary" href={profile.github} target="_blank" rel="noreferrer">
                         <Github size={18} /> GitHub
