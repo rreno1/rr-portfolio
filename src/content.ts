@@ -16,6 +16,18 @@ export const profile = {
 
 export const projects = [
     {
+        id: 'peso',
+        title: 'PESO Hilongos',
+        category: 'Public employment services',
+        description: 'I built PESO Hilongos to make local job openings easier to find. Job seekers can browse vacancies in one place, and PESO staff can manage postings from the same portal.',
+        stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
+        image: './images/peso-homepage.jpg',
+        imageAlt: 'Homepage photograph used by PESO Hilongos',
+        url: 'https://pesohilongos.com',
+        status: 'Live staging',
+        note: 'Staging preview — please do not submit real personal data.',
+    },
+    {
         id: 'cyberscout',
         title: 'RR:CyberScout Field Deck',
         category: 'Offline-first field companion',
@@ -74,18 +86,6 @@ export const projects = [
         url: '',
         status: 'Ongoing project',
         note: '',
-    },
-    {
-        id: 'peso',
-        title: 'PESO Hilongos',
-        category: 'Public employment services',
-        description: 'I built PESO Hilongos to make local job openings easier to find. Job seekers can browse vacancies in one place, and PESO staff can manage postings from the same portal.',
-        stack: ['Laravel', 'PHP', 'MySQL', 'JavaScript'],
-        image: './images/peso-homepage.jpg',
-        imageAlt: 'Homepage photograph used by PESO Hilongos',
-        url: 'https://pesohilongos.com',
-        status: 'Live staging',
-        note: 'Staging preview — please do not submit real personal data.',
     },
 ];
 
