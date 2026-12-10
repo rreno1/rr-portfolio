@@ -59,7 +59,7 @@ export const projects = [
         stack: ['JavaScript', 'HTML & CSS', 'Supabase'],
         image: './images/tabo-cover.svg',
         imageAlt: 'Illustration of a neighborhood food stall with a striped awning',
-        url: 'https://brilliant-wheat-finch-83.hostingersite.com/',
+        url: '',
         status: 'Ongoing project',
         note: '',
     },
