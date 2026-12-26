@@ -4,7 +4,7 @@ export const profile = {
     shortName: 'Ritz Renomeron',
     title: 'IT professional & freelance programmer.',
     intro: 'Based in Leyte, Philippines. I build apps for local businesses and public services, from food delivery to job search.',
-    about: 'I have a degree in Information Technology and experience in IT support and teaching. I design software around the people using it. In Tabu, for example, customers follow their orders, shops manage preparation, and riders see which orders are ready for pickup. I use AI to explore solutions and debug code, and I test the results myself.',
+    about: 'I start by listening to the people I’m building for and learning what slows them down. Then I walk through each step as if it were my first time. If I have to guess what comes next, I look for a way to make it clearer.',
     contactMessage: 'I’m open to IT roles and freelance software projects.',
     github: 'https://github.com/rreno1',
     photoUrl: '',
@@ -86,25 +86,6 @@ export const projects = [
         url: '',
         status: 'Ongoing project',
         note: '',
-    },
-];
-
-export const skills = [
-    {
-        title: 'Systems development',
-        items: ['Laravel', 'PHP', 'React', 'TypeScript', 'HTML & CSS'],
-    },
-    {
-        title: 'IT infrastructure',
-        items: ['Windows', 'Windows Server', 'Virtualization', 'IT support'],
-    },
-    {
-        title: 'Networking',
-        items: ['TCP/IP', 'LAN', 'DNS & DHCP', 'File & printer sharing'],
-    },
-    {
-        title: 'Data & automation',
-        items: ['MySQL', 'SQL', 'AI-assisted development & testing'],
     },
 ];
 

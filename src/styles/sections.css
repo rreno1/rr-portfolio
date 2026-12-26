@@ -105,31 +105,6 @@
     letter-spacing: -.025em;
 }
 
-/* About and skills */
-.skill-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 740px;
-    margin: 40px auto 0;
-}
-
-.skill-row {
-    padding: 22px;
-    text-align: left;
-}
-
-.skill-row h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 5px;
-}
-
-.skill-row p {
-    font-size: 15px;
-    color: var(--muted);
-}
-
 /* Projects */
 .project-card, .credential-card {
     min-width: 0;
@@ -484,12 +459,8 @@ a.contact-social-icon:hover {
         font-size: 14px;
     }
 
-    .skill-list, .credentials-layout {
+    .credentials-layout {
         grid-template-columns: 1fr;
-    }
-
-    .skill-list {
-        margin-top: 32px;
     }
 
     .credential-card {
