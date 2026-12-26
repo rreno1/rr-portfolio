@@ -17,14 +17,13 @@ export const profile = {
 export const projects = [
     {
         id: 'tabu',
-        title: 'tabu',
+        title: 'Tabu',
         category: 'Ordering, delivery & business growth platform',
         description: 'Tabu connects customers, stores and riders in one platform. Customers can order their favorites for pickup or delivery, while stores manage products, orders, promotions, loyalty rewards and business performance.',
         stack: ['Laravel', 'MySQL', 'JavaScript', 'PWA'],
         image: './images/tabu-wordmark.svg',
         imageAlt: 'Tabu’s orange storefront icon and lowercase wordmark',
         url: 'https://tabuph.online/',
-        linkLabel: 'Explore tabu',
         status: 'Live',
         note: '',
     },
