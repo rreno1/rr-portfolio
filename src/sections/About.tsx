@@ -7,6 +7,7 @@ export default function About() {
         <Section id="about" title="About me">
             <Reveal>
                 <p className="large-copy">{profile.about}</p>
+                <p className="large-copy">{profile.aboutAI}</p>
             </Reveal>
         </Section>
     );

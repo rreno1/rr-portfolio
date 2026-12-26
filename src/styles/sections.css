@@ -105,6 +105,10 @@
     letter-spacing: -.025em;
 }
 
+.large-copy + .large-copy {
+    margin-top: 1em;
+}
+
 /* Projects */
 .project-card, .credential-card {
     min-width: 0;
