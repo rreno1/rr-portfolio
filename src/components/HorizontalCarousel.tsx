@@ -9,13 +9,14 @@ type CarouselProps<Item> = {
     label: string;
     paused?: boolean;
     autoplayPixelsPerMs?: number;
+    initialDelayMs?: number;
     getItemKey: (item: Item) => string;
     renderItem: (item: Item, isDuplicate: boolean) => ReactNode;
 };
 
 export default function HorizontalCarousel<Item>({
     items, label, getItemKey, renderItem, paused = false,
-    autoplayPixelsPerMs = AUTOPLAY_PIXELS_PER_MS,
+    autoplayPixelsPerMs = AUTOPLAY_PIXELS_PER_MS, initialDelayMs = 0,
 }: CarouselProps<Item>) {
     const viewportRef = useRef<HTMLDivElement>(null);
     const firstGroupRef = useRef<HTMLDivElement>(null);
@@ -65,6 +66,7 @@ export default function HorizontalCarousel<Item>({
         let scrollPosition = viewport.scrollLeft;
         let lastWrittenPosition = scrollPosition;
         let manualScrollUntil = 0;
+        let initialDelayRemaining = viewport.scrollLeft === 0 ? initialDelayMs : 0;
         let isHovered = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
             viewport.matches(':hover');
         let isPointerDown = false;
@@ -101,7 +103,9 @@ export default function HorizontalCarousel<Item>({
                 manualScrollUntil = timestamp + MANUAL_SCROLL_GRACE_MS;
             }
 
-            if (timestamp >= manualScrollUntil) {
+            if (initialDelayRemaining > 0) {
+                initialDelayRemaining -= elapsed;
+            } else if (timestamp >= manualScrollUntil) {
                 scrollPosition = (scrollPosition + elapsed * autoplayPixelsPerMs) % loopWidth;
                 viewport!.scrollLeft = scrollPosition;
                 lastWrittenPosition = viewport!.scrollLeft;
@@ -217,7 +221,7 @@ export default function HorizontalCarousel<Item>({
             window.removeEventListener('blur', handleWindowBlur);
             document.removeEventListener('visibilitychange', updateAnimation);
         };
-    }, [autoplayPixelsPerMs, canAutoplay, layout.loopWidth, paused]);
+    }, [autoplayPixelsPerMs, canAutoplay, initialDelayMs, layout.loopWidth, paused]);
 
     if (!items.length) return null;
 

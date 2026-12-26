@@ -246,6 +246,7 @@
 }
 
 .project-info p {
+    text-wrap: pretty;
     color: #e2e4e2;
     font-size: 14px;
     line-height: 1.6;
@@ -281,6 +282,50 @@
 .project-card:focus-within {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
+}
+
+/* Tabu's primary wordmark sits on its cream storefront background. */
+[data-project="tabu"] {
+    background: radial-gradient(ellipse at 85% 0%, #ffd0a8, transparent 46%), #fff8ed;
+}
+
+[data-project="tabu"] .project-image {
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex: 1 0 180px;
+    padding-top: 30px;
+    background: transparent;
+}
+
+[data-project="tabu"] .project-image img {
+    width: 66%;
+    height: auto;
+}
+
+[data-project="tabu"] .project-info {
+    margin-top: 0;
+}
+
+[data-project="tabu"]::after,
+[data-project="tabu"] .project-info::before {
+    content: none;
+}
+
+[data-project="tabu"] .project-info :is(h3, p) {
+    color: #152e49;
+}
+
+[data-project="tabu"] .project-info :is(.project-meta, .project-stack) {
+    color: #535e69;
+}
+
+[data-project="tabu"] .project-external-link {
+    background: #152e49;
+}
+
+[data-project="tabu"] .project-external-link:hover {
+    background: #254b73;
 }
 
 /* Experience */
