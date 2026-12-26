@@ -303,6 +303,19 @@
     background: #254b73;
 }
 
+[data-project="tabu"] .project-action {
+    justify-self: start;
+    margin-top: 4px;
+    background: #152e49;
+    border-color: #152e49;
+    color: #fff;
+}
+
+[data-project="tabu"] .project-action:hover {
+    background: #254b73;
+    border-color: #254b73;
+}
+
 /* Experience */
 .timeline {
     max-width: 740px;

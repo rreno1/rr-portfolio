@@ -17,13 +17,14 @@ export const profile = {
 export const projects = [
     {
         id: 'tabu',
-        title: 'Tabu',
-        category: 'Local marketplace & delivery',
-        description: 'With Tabu, people in Hilongos, Leyte, can order food and drinks from local shops, pay the shop directly by QR code, and choose pickup or delivery by a Tabu rider.',
+        title: 'tabu',
+        category: 'Ordering, delivery & business growth platform',
+        description: 'Tabu connects customers, stores and riders in one platform. Customers can order their favorites for pickup or delivery, while stores manage products, orders, promotions, loyalty rewards and business performance.',
         stack: ['Laravel', 'MySQL', 'JavaScript', 'PWA'],
         image: './images/tabu-wordmark.svg',
         imageAlt: 'Tabu’s orange storefront icon and lowercase wordmark',
         url: 'https://tabuph.online/',
+        linkLabel: 'Explore tabu',
         status: 'Live',
         note: '',
     },

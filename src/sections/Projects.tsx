@@ -15,7 +15,7 @@ export default function Projects() {
                                 <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async" />
                             </div>
                         )}
-                        {project.url && (
+                        {project.url && !project.linkLabel && (
                             <a className="project-external-link" href={project.url} target="_blank" rel="noreferrer"
                                 tabIndex={isDuplicate ? -1 : undefined} aria-label={'Visit ' + project.title + ' (opens in a new tab)'}>
                                 <ArrowUpRight size={20} aria-hidden="true" />
@@ -27,6 +27,12 @@ export default function Projects() {
                             <p>{project.description}</p>
                             <p className="project-stack">{project.stack.join(' · ')}</p>
                             {project.note && <p className="staging-note">{project.note}</p>}
+                            {project.url && project.linkLabel && (
+                                <a className="button project-action" href={project.url} target="_blank" rel="noreferrer"
+                                    tabIndex={isDuplicate ? -1 : undefined} aria-label={project.linkLabel + ' (opens in a new tab)'}>
+                                    {project.linkLabel}<ArrowUpRight size={16} aria-hidden="true" />
+                                </a>
+                            )}
                         </div>
                     </article>
                 )}
