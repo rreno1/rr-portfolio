@@ -1,6 +1,6 @@
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
-import { credentials } from '../content';
+import { credentials } from '../content/credentials';
 
 export default function Credentials() {
     return (

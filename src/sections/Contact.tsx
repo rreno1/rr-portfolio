@@ -1,7 +1,7 @@
 import { Facebook, Instagram, Mail, Github } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import CoffeeStrip from './CoffeeStrip';
-import { profile } from '../content';
+import { profile } from '../content/profile';
 
 const socialLinks = [
     { label: 'Facebook', href: profile.facebook, icon: Facebook },
@@ -21,7 +21,7 @@ export default function Contact() {
                         href ? (
                             <a key={label} className="contact-social-icon" href={href}
                                 target={href.startsWith('mailto:') ? undefined : '_blank'}
-                                rel={href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                                rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                                 aria-label={label === 'Email' ? 'Send me an email' : 'Visit my ' + label + ' profile'}
                                 title={label}>
                                 <SocialIcon size={23} aria-hidden="true" />

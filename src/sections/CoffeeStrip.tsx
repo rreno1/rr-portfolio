@@ -2,7 +2,7 @@
 
 import { Coffee, Download, X } from 'lucide-react';
 import { useRef, useState, type MouseEvent } from 'react';
-import './coffee.css';
+import '../styles/coffee.css';
 
 const wallets = [
     { name: 'Maya', logo: 'maya-logo.svg', key: 'maya' },

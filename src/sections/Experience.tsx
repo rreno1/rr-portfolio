@@ -1,6 +1,6 @@
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
-import { experience } from '../content';
+import { experience } from '../content/experience';
 
 export default function Experience() {
     return (

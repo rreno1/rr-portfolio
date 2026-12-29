@@ -13,12 +13,13 @@ npm run preview
 
 ## Where to edit
 
-- `src/content.ts`: name, bio, projects, skills, experience, credentials, and contact details.
-- `src/sections/`: homepage sections.
+- `src/content/`: profile, projects, experience and credentials; each has one clearly named data file.
+- `src/pages/`: HomePage and ReviewsPage; `src/sections/`: homepage sections.
 - `src/components/`: reusable navigation, footer, section headings, reveal animation, and shared horizontal carousel.
+- `src/reviews/`: review data, loading, cards, carousel and email form, shared by both pages.
 - `src/hooks/`: theme preference. Native CSS handles smooth scrolling.
 - `src/styles/`: global styles, reusable elements, and section layouts.
-- `public/images/`: photographs and project images. Add a portrait here and set `profile.photoUrl` to its relative path in `src/content.ts`.
+- `public/images/`: photographs and project images. Add a portrait here and set `profile.photoUrl` to its relative path in `src/content/profile.ts`.
 
 ## Deployment
 
@@ -41,3 +42,12 @@ Visitors fill out the review form and send the prepared message using their emai
 - Native browser scrolling, observers and CSS transitions replace animation dependencies. Keep resize measurement out of frame callbacks; cancel animations and disconnect observers on cleanup.
 - Prefer translucent surfaces and selective blur on stationary desktop cards instead of filtering each moving review card.
 - TypeScript rejects unused locals and parameters during the production build.
+
+
+## Security and publishing
+
+This is a read-only static website. Review submissions open a draft in the visitor's own email app; only an authorized repository change can publish a review or alter portfolio content. Browser developer tools can change a visitor's local display, not the published files. Do not add fake DevTools locks, client-side admin credentials, secrets, or write-access tokens.
+
+The production build applies an allowlisted Content Security Policy and no-referrer policy to both pages, disables source maps, and checks the output and review data. The policy blocks unapproved scripts, inline script injection, external fetches, embedded content and form submissions; the review form keeps its existing email draft workflow. GitHub Pages serves the static output; response-header-only protections (such as HSTS and CSP frame-ancestors) require host support. Keep HTTPS enforcement enabled in GitHub Pages settings. Build checks run in CI, and only the deployment job receives Pages publishing permissions.
+
+Keep files and exported identifiers descriptive. Use the existing shared layout, components and feature files before creating new ones. Keep public/ limited to intentionally public assets; no private documents or credentials.

@@ -1,20 +1,3 @@
-export const profile = {
-    fullName: 'Romulo Ritz R. Renomeron Jr.',
-    displayName: 'ritz reno',
-    shortName: 'Ritz Renomeron',
-    title: 'IT professional & freelance programmer.',
-    intro: 'Based in Leyte, Philippines. I build apps for local businesses and public services, from food delivery to job search.',
-    about: 'I start by listening to the people I’m building for and learning what slows them down. Then I walk through each step as if it were my first time. If I have to guess what comes next, I look for a way to make it clearer.',
-    aboutAI: 'I use AI as part of my development process, from exploring ideas and writing code to testing and improving software. It helps me build faster, while I remain responsible for the design, technical decisions, and quality of my work.',
-    contactMessage: 'I’m open to IT roles and freelance software projects.',
-    github: 'https://github.com/rreno1',
-    photoUrl: '',
-    resumeUrl: '',
-    facebook: '',
-    instagram: 'https://www.instagram.com/_.lumor/',
-    email: 'rrenomeronjr@gmail.com',
-};
-
 export const projects = [
     {
         id: 'tabu',
@@ -89,27 +72,3 @@ export const projects = [
         note: '',
     },
 ];
-
-export const experience = [
-    {
-        title: 'Freelance Programmer & Technical Adviser',
-        organization: 'Independent capstone development engagements',
-        period: '2026 – Present',
-        description: 'I turn project requirements into working software and guide students through implementation, testing, and debugging.',
-    },
-    {
-        title: 'IT Instructor',
-        organization: 'MLG College of Learning Inc.',
-        period: 'Jun – Nov 2026',
-        description: 'I taught introductory computing, computer systems servicing, media literacy, and graphic design.',
-    },
-];
-
-export const credentials = [
-    { title: 'Bachelor of Science in Information Technology', issuer: 'MLG College of Learning Inc.', date: '2026', kind: 'degree', label: 'Undergraduate degree' },
-    { title: 'Civil Service Professional Eligibility', issuer: 'Civil Service Commission', date: '2026', kind: 'eligibility', label: 'Eligibility' },
-    { title: 'Computer Systems Servicing', issuer: 'Technical Education and Skills Development Authority (TESDA)', date: '2024', kind: 'certificate', label: 'NC II' },
-    { title: 'Programming (Java)', issuer: 'Technical Education and Skills Development Authority (TESDA)', date: '2024', kind: 'certificate', label: 'NC III' },
-];
-
-export const reviewEmail = 'rrenomeronjr@gmail.com';

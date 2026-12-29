@@ -1,7 +1,7 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import WarpGrid from '../components/WarpGrid';
-import { profile } from '../content';
+import { profile } from '../content/profile';
 
 export default function Hero() {
     return (

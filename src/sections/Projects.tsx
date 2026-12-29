@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import HorizontalCarousel from '../components/HorizontalCarousel';
 import Section from '../components/Section';
-import { projects } from '../content';
+import { projects } from '../content/projects';
 
 export default function Projects() {
     return (
@@ -16,7 +16,7 @@ export default function Projects() {
                             </div>
                         )}
                         {project.url && (
-                            <a className="project-external-link" href={project.url} target="_blank" rel="noreferrer"
+                            <a className="project-external-link" href={project.url} target="_blank" rel="noopener noreferrer"
                                 tabIndex={isDuplicate ? -1 : undefined} aria-label={'Visit ' + project.title + ' (opens in a new tab)'}>
                                 <ArrowUpRight size={20} aria-hidden="true" />
                             </a>

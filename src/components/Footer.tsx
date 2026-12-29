@@ -1,4 +1,4 @@
-import { profile } from '../content';
+import { profile } from '../content/profile';
 
 export default function Footer() {
     return (

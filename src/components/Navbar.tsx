@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
-import { profile } from '../content';
+import { profile } from '../content/profile';
 import useTheme from '../hooks/useTheme';
 
 const navigationLinks = [

@@ -1,6 +1,6 @@
 import Section from '../components/Section';
 import Reveal from '../components/Reveal';
-import { profile } from '../content';
+import { profile } from '../content/profile';
 
 export default function About() {
     return (
