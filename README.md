@@ -18,7 +18,8 @@ npm run preview
 - `src/components/`: reusable navigation, footer, section headings, reveal animation, and shared horizontal carousel.
 - `src/reviews/`: review data, loading, cards, carousel and email form, shared by both pages.
 - `src/hooks/`: theme preference. Native CSS handles smooth scrolling.
-- `src/styles/`: global styles, reusable elements, and section layouts.
+- `src/styles/`: global primitives, shared components, homepage sections, reviews and coffee support.
+- `src/utils/frameScheduler.ts`: one animation-frame scheduler for navigation, carousel and hero grid.
 - `public/images/`: photographs and project images. Add a portrait here and set `profile.photoUrl` to its relative path in `src/content/profile.ts`.
 
 ## Deployment
@@ -39,7 +40,7 @@ Visitors fill out the review form and send the prepared message using their emai
 
 - React components use PascalCase; hooks use the `use` prefix; state, refs and handlers use descriptive camelCase names. Shared constants use UPPER_SNAKE_CASE.
 - CSS selectors use descriptive kebab-case; light and dark colors and glass surfaces use shared custom properties.
-- Native browser scrolling, observers and CSS transitions replace animation dependencies. Keep resize measurement out of frame callbacks; cancel animations and disconnect observers on cleanup.
+- Native browser scrolling, observers and CSS transitions replace animation dependencies. Use the shared frame scheduler, and abort groups of event listeners together during cleanup. Keep resize measurement out of frame callbacks; cancel animations and disconnect observers on cleanup.
 - Prefer translucent surfaces and selective blur on stationary desktop cards instead of filtering each moving review card.
 - TypeScript rejects unused locals and parameters during the production build.
 
@@ -50,4 +51,4 @@ This is a read-only static website. Review submissions open a draft in the visit
 
 The production build applies an allowlisted Content Security Policy and no-referrer policy to both pages, disables source maps, and checks the output and review data. The policy blocks unapproved scripts, inline script injection, external fetches, embedded content and form submissions; the review form keeps its existing email draft workflow. GitHub Pages serves the static output; response-header-only protections (such as HSTS and CSP frame-ancestors) require host support. Keep HTTPS enforcement enabled in GitHub Pages settings. Build checks run in CI, and only the deployment job receives Pages publishing permissions.
 
-Keep files and exported identifiers descriptive. Use the existing shared layout, components and feature files before creating new ones. Keep public/ limited to intentionally public assets; no private documents or credentials.
+Keep files and exported identifiers descriptive. Use the shared PageLayout, Section, HorizontalCarousel, Dialog, ReviewCard and frame scheduler before creating another control. Use the existing glass-surface, field-control and center-icon CSS classes where appropriate. Use stable project IDs, not image filenames, for project-specific styling. Keep public/ limited to intentionally public assets; no private documents or credentials.

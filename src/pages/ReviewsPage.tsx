@@ -5,7 +5,6 @@ import { ReviewForm } from '../reviews/ReviewForm';
 import { ReviewCard } from '../reviews/ReviewCard';
 import { reviewKey } from '../reviews/reviewData';
 import { useReviews } from '../reviews/useReviews';
-import '../styles/reviews.css';
 
 const PAGE_SIZE = 12;
 
@@ -40,20 +39,19 @@ export default function ReviewsPage() {
                     {status === 'ready' && (
                         <>
                             <div className="reviews-controls">
-                                <label className="reviews-search">
+                                <label className="field-control reviews-search">
                                     <Search size={18} aria-hidden="true" />
                                     <input type="search" aria-label="Search reviews" placeholder="Search reviews…" value={query}
                                         onChange={event => { setQuery(event.target.value); setLimit(PAGE_SIZE); }} />
                                 </label>
-                                <select aria-label="Sort reviews" value={order}
+                                <select className="field-control" aria-label="Sort reviews" value={order}
                                     onChange={event => { setOrder(event.target.value === 'oldest' ? 'oldest' : 'newest'); setLimit(PAGE_SIZE); }}>
                                     <option value="newest">Newest added</option>
                                     <option value="oldest">Oldest added</option>
                                 </select>
                             </div>
                             <div className="reviews-filters" role="group" aria-label="Filter by relationship">
-                                <button type="button" aria-pressed={relationship === ''} onClick={() => { setRelationship(''); setLimit(PAGE_SIZE); }}>All reviews</button>
-                                {relationships.map(([value, label]) => (
+                                {[['', 'All reviews'], ...relationships].map(([value, label]) => (
                                     <button key={value} type="button" aria-pressed={relationship === value}
                                         onClick={() => { setRelationship(value); setLimit(PAGE_SIZE); }}>{label}</button>
                                 ))}

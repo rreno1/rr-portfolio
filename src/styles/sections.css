@@ -149,20 +149,20 @@
 }
 
 /* Position the full CyberScout wordmark above the card copy. */
-.project-image:has(img[src$="/cyberscout-logo.png"]) {
+[data-project="cyberscout"] .project-image {
     background: #000;
     display: grid;
     grid-template-rows: 200px;
     place-items: center;
 }
 
-.project-image img[src$="/cyberscout-logo.png"] {
+[data-project="cyberscout"] .project-image img {
     width: 70%;
     height: auto;
 }
 
 /* Keep the interviewee visible in the portrait-oriented PESO cover. */
-.project-image img[src$="/peso-homepage.jpg"] {
+[data-project="peso"] .project-image img {
     object-position: 5% 36%;
 }
 
@@ -241,8 +241,6 @@
     top: 14px;
     right: 14px;
     z-index: 1;
-    display: grid;
-    place-items: center;
     width: 44px;
     height: 44px;
     border: 0;
@@ -421,8 +419,6 @@
 }
 
 .contact-social-icon {
-    display: grid;
-    place-items: center;
     width: 52px;
     height: 52px;
     color: var(--text);
@@ -471,147 +467,3 @@ a.contact-social-icon:hover {
         gap: 12px;
     }
 }
-
-/* Shared full-width carousel */
-.section-full-width {
-    width: 100%;
-}
-
-.horizontal-carousel {
-    min-width: 0;
-}
-
-.carousel-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-behavior: auto;
-    scrollbar-width: thin;
-    touch-action: pan-x pan-y;
-    padding-block: 5px;
-}
-
-.carousel-track, .carousel-group {
-    display: flex;
-    gap: 16px;
-    width: max-content;
-}
-
-.carousel-track {
-    margin-inline: auto;
-}
-
-.carousel-viewport[data-autoplay="true"] .carousel-track {
-    margin-inline: 0;
-}
-
-.carousel-item {
-    display: flex;
-    flex: none;
-    min-width: 0;
-}
-
-/* Reviews */
-.review-card {
-    width: min(300px, calc(100vw - 52px));
-    margin: 0;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    text-align: left;
-    overflow-wrap: anywhere;
-}
-
-.review-card blockquote {
-    margin: 0;
-    line-height: 1.7;
-}
-
-.review-card figcaption {
-    display: grid;
-    gap: 3px;
-    font-size: 14px;
-}
-
-.review-card figcaption span {
-    color: var(--muted);
-}
-
-.review-intro {
-    color: var(--muted);
-    margin: 0 auto 28px;
-}
-
-.review-form {
-    max-width: 620px;
-    margin-inline: auto;
-    padding: clamp(18px, 4vw, 28px);
-    display: grid;
-    gap: 20px;
-    text-align: left;
-}
-
-.review-fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.review-form label {
-    display: grid;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.review-form input:not([type="checkbox"]), .review-form textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-}
-
-.review-form textarea {
-    resize: vertical;
-}
-
-.review-form input:focus-visible, .review-form textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-.review-form .review-consent {
-    display: flex;
-    align-items: flex-start;
-    font-weight: 400;
-    color: var(--muted);
-}
-
-.review-consent input {
-    margin-top: 4px;
-    accent-color: var(--accent);
-}
-
-.review-form .button {
-    justify-self: center;
-}
-
-.review-note {
-    font-size: 13px;
-    color: var(--muted);
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-@media (max-width: 600px) {
-    .review-fields {
-        grid-template-columns: 1fr;
-    }
-}
-

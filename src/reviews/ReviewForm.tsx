@@ -24,20 +24,20 @@ export function ReviewForm() {
         <Section id="leave-review" title="Leave a review">
             <Reveal>
                 <p className="review-intro">Worked with me before? I’d love to hear about your experience.</p>
-                <form className="review-form" onSubmit={openReviewEmail}>
+                <form className="glass-surface review-form" onSubmit={openReviewEmail}>
                     <div className="review-fields">
                         <label>
                             Your name
-                            <input name="name" autoComplete="name" maxLength={100} required />
+                            <input className="field-control" name="name" autoComplete="name" maxLength={100} required />
                         </label>
                         <label>
                             How we know each other
-                            <input name="relationship" placeholder="Client, former student, colleague..." maxLength={100} required />
+                            <input className="field-control" name="relationship" placeholder="Client, former student, colleague..." maxLength={100} required />
                         </label>
                     </div>
                     <label>
                         Your review
-                        <textarea name="message" rows={5} maxLength={1000} required />
+                        <textarea className="field-control" name="message" rows={5} maxLength={1000} required />
                     </label>
                     <label className="review-consent">
                         <input type="checkbox" required />

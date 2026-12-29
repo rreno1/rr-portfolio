@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { frameScheduler } from '../utils/frameScheduler';
 
 const AUTOPLAY_PIXELS_PER_MS = 0.02;
 const MANUAL_SCROLL_GRACE_MS = 220;
-const CAROUSEL_GAP = 16;
 
 type CarouselProps<Item> = {
     items: readonly Item[];
@@ -40,10 +40,11 @@ export default function HorizontalCarousel<Item>({
         if (!viewport || !firstGroup) return;
 
         function measureCarousel() {
-            const groupWidth = firstGroup!.getBoundingClientRect().width + CAROUSEL_GAP;
-            if (groupWidth <= CAROUSEL_GAP) return;
+            const gap = Number.parseFloat(getComputedStyle(firstGroup!.parentElement!).columnGap) || 0;
+            const groupWidth = firstGroup!.getBoundingClientRect().width + gap;
+            if (groupWidth <= gap) return;
             // The first half must cover the entire viewport, even on ultrawide displays.
-            const repeatCount = Math.max(1, Math.ceil((viewport!.clientWidth + CAROUSEL_GAP) / groupWidth));
+            const repeatCount = Math.max(1, Math.ceil((viewport!.clientWidth + gap) / groupWidth));
             const loopWidth = groupWidth * repeatCount;
             setLayout(previous => previous.repeatCount === repeatCount && previous.loopWidth === loopWidth
                 ? previous : { repeatCount, loopWidth });
@@ -61,7 +62,7 @@ export default function HorizontalCarousel<Item>({
         const loopWidth = layout.loopWidth;
         if (!viewport || !canAutoplay || !loopWidth || paused) return;
 
-        let animationFrame = 0;
+        const frame = frameScheduler(animate);
         let lastFrameTime = 0;
         let scrollPosition = viewport.scrollLeft;
         let lastWrittenPosition = scrollPosition;
@@ -79,28 +80,30 @@ export default function HorizontalCarousel<Item>({
             lastWrittenPosition = scrollPosition;
         }
 
+        function pauseAfterManualScroll(timestamp = performance.now()) {
+            synchronizeScrollPosition();
+            manualScrollUntil = timestamp + MANUAL_SCROLL_GRACE_MS;
+        }
+
         function updateAnimation() {
             const isInteracting = isHovered || isPointerDown || activeTouches.size > 0 || hasKeyboardFocus;
             if (isVisible && !document.hidden && !isInteracting) {
-                if (!animationFrame) animationFrame = requestAnimationFrame(animate);
+                frame.schedule();
             } else {
-                cancelAnimationFrame(animationFrame);
-                animationFrame = 0;
+                frame.cancel();
                 lastFrameTime = 0;
                 synchronizeScrollPosition();
             }
         }
 
         function animate(timestamp: number) {
-            animationFrame = 0;
             const elapsed = lastFrameTime ? Math.min(timestamp - lastFrameTime, 50) : 0;
             lastFrameTime = timestamp;
             const actualPosition = viewport!.scrollLeft;
 
             // Respect native swipes, trackpad scrolling and momentum before resuming autoplay.
             if (Math.abs(actualPosition - lastWrittenPosition) > 0.5) {
-                synchronizeScrollPosition();
-                manualScrollUntil = timestamp + MANUAL_SCROLL_GRACE_MS;
+                pauseAfterManualScroll(timestamp);
             }
 
             if (initialDelayRemaining > 0) {
@@ -115,35 +118,21 @@ export default function HorizontalCarousel<Item>({
 
         function handleManualScroll() {
             if (Math.abs(viewport!.scrollLeft - lastWrittenPosition) > 0.5) {
-                synchronizeScrollPosition();
-                manualScrollUntil = performance.now() + MANUAL_SCROLL_GRACE_MS;
+                pauseAfterManualScroll();
             }
         }
 
-        function handlePointerEnter(event: PointerEvent) {
+        function handlePointerHover(event: PointerEvent) {
             if (event.pointerType === 'touch') return;
-            isHovered = true;
+            isHovered = event.type === 'pointerenter';
             updateAnimation();
         }
 
-        function handlePointerLeave(event: PointerEvent) {
+        function handlePointerPress(event: PointerEvent) {
+            // Touch uses its own events so native panning cannot end the pause early.
             if (event.pointerType === 'touch') return;
-            isHovered = false;
-            updateAnimation();
-        }
-
-        function handlePointerDown(event: PointerEvent) {
-            // Touch is handled separately: native panning can cancel pointer events
-            // even though the user's finger is still on the screen.
-            if (event.pointerType === 'touch') return;
-            isPointerDown = true;
-            hasKeyboardFocus = false;
-            updateAnimation();
-        }
-
-        function handlePointerUp(event: PointerEvent) {
-            if (event.pointerType === 'touch') return;
-            isPointerDown = false;
+            isPointerDown = event.type === 'pointerdown';
+            if (isPointerDown) hasKeyboardFocus = false;
             updateAnimation();
         }
 
@@ -161,8 +150,7 @@ export default function HorizontalCarousel<Item>({
             }
             if (!didReleaseTouch) return;
             if (activeTouches.size === 0) {
-                synchronizeScrollPosition();
-                manualScrollUntil = performance.now() + MANUAL_SCROLL_GRACE_MS;
+                pauseAfterManualScroll();
             }
             updateAnimation();
         }
@@ -190,36 +178,26 @@ export default function HorizontalCarousel<Item>({
         });
         visibilityObserver.observe(viewport);
 
-        viewport.addEventListener('pointerenter', handlePointerEnter);
-        viewport.addEventListener('pointerleave', handlePointerLeave);
-        viewport.addEventListener('pointerdown', handlePointerDown);
-        viewport.addEventListener('touchstart', handleTouchStart, { passive: true });
-        viewport.addEventListener('scroll', handleManualScroll, { passive: true });
-        viewport.addEventListener('focusin', handleFocus);
-        viewport.addEventListener('focusout', handleFocusOut);
-        window.addEventListener('pointerup', handlePointerUp);
-        window.addEventListener('pointercancel', handlePointerUp);
-        window.addEventListener('touchend', handleTouchEnd, { passive: true });
-        window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
-        window.addEventListener('blur', handleWindowBlur);
-        document.addEventListener('visibilitychange', updateAnimation);
+        const listeners = new AbortController();
+        const { signal } = listeners;
+        viewport.addEventListener('pointerenter', handlePointerHover, { signal });
+        viewport.addEventListener('pointerleave', handlePointerHover, { signal });
+        viewport.addEventListener('pointerdown', handlePointerPress, { signal });
+        viewport.addEventListener('touchstart', handleTouchStart, { passive: true, signal });
+        viewport.addEventListener('scroll', handleManualScroll, { passive: true, signal });
+        viewport.addEventListener('focusin', handleFocus, { signal });
+        viewport.addEventListener('focusout', handleFocusOut, { signal });
+        window.addEventListener('pointerup', handlePointerPress, { signal });
+        window.addEventListener('pointercancel', handlePointerPress, { signal });
+        window.addEventListener('touchend', handleTouchEnd, { passive: true, signal });
+        window.addEventListener('touchcancel', handleTouchEnd, { passive: true, signal });
+        window.addEventListener('blur', handleWindowBlur, { signal });
+        document.addEventListener('visibilitychange', updateAnimation, { signal });
 
         return () => {
-            cancelAnimationFrame(animationFrame);
+            listeners.abort();
+            frame.cancel();
             visibilityObserver.disconnect();
-            viewport.removeEventListener('pointerenter', handlePointerEnter);
-            viewport.removeEventListener('pointerleave', handlePointerLeave);
-            viewport.removeEventListener('pointerdown', handlePointerDown);
-            viewport.removeEventListener('touchstart', handleTouchStart);
-            viewport.removeEventListener('scroll', handleManualScroll);
-            viewport.removeEventListener('focusin', handleFocus);
-            viewport.removeEventListener('focusout', handleFocusOut);
-            window.removeEventListener('pointerup', handlePointerUp);
-            window.removeEventListener('pointercancel', handlePointerUp);
-            window.removeEventListener('touchend', handleTouchEnd);
-            window.removeEventListener('touchcancel', handleTouchEnd);
-            window.removeEventListener('blur', handleWindowBlur);
-            document.removeEventListener('visibilitychange', updateAnimation);
         };
     }, [autoplayPixelsPerMs, canAutoplay, initialDelayMs, layout.loopWidth, paused]);
 

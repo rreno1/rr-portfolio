@@ -35,12 +35,12 @@ export function useManilaDay() {
             timer = window.setTimeout(sync, (current + 1) * DAY_MS - MANILA_OFFSET_MS - now + 50);
         }
         sync();
-        document.addEventListener('visibilitychange', sync);
-        window.addEventListener('focus', sync);
+        const listeners = new AbortController();
+        document.addEventListener('visibilitychange', sync, { signal: listeners.signal });
+        window.addEventListener('focus', sync, { signal: listeners.signal });
         return () => {
             window.clearTimeout(timer);
-            document.removeEventListener('visibilitychange', sync);
-            window.removeEventListener('focus', sync);
+            listeners.abort();
         };
     }, []);
     return day;

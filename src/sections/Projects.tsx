@@ -16,7 +16,7 @@ export default function Projects() {
                             </div>
                         )}
                         {project.url && (
-                            <a className="project-external-link" href={project.url} target="_blank" rel="noopener noreferrer"
+                            <a className="center-icon project-external-link" href={project.url} target="_blank" rel="noopener noreferrer"
                                 tabIndex={isDuplicate ? -1 : undefined} aria-label={'Visit ' + project.title + ' (opens in a new tab)'}>
                                 <ArrowUpRight size={20} aria-hidden="true" />
                             </a>

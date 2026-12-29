@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { frameScheduler } from '../utils/frameScheduler';
 
 const GRID_SPACING = 36;
 const WARP_RADIUS_SQUARED = 125 ** 2;
@@ -20,7 +21,7 @@ export default function WarpGrid() {
         const targetPointer = { ...currentPointer };
         let canvasWidth = 0;
         let canvasHeight = 0;
-        let animationFrame = 0;
+        const frame = frameScheduler(animateGrid);
         let gridColor = '';
 
         function addWarpedVertex(x: number, y: number, isFirstVertex = false) {
@@ -42,35 +43,27 @@ export default function WarpGrid() {
             context!.lineWidth = 0.8;
             context!.beginPath();
 
-            const isWarped = currentPointer.strength > 0.005;
-            for (let x = -GRID_SPACING; x <= canvasWidth + GRID_SPACING; x += GRID_SPACING) {
-                if (!isWarped) {
-                    context!.moveTo(x, 0);
-                    context!.lineTo(x, canvasHeight);
-                    continue;
-                }
-                addWarpedVertex(x, -GRID_SPACING, true);
-                for (let y = -GRID_SPACING + SAMPLE_STEP; y <= canvasHeight + GRID_SPACING; y += SAMPLE_STEP) {
-                    addWarpedVertex(x, y);
-                }
-            }
-
-            for (let y = -GRID_SPACING; y <= canvasHeight + GRID_SPACING; y += GRID_SPACING) {
-                if (!isWarped) {
-                    context!.moveTo(0, y);
-                    context!.lineTo(canvasWidth, y);
-                    continue;
-                }
-                addWarpedVertex(-GRID_SPACING, y, true);
-                for (let x = -GRID_SPACING + SAMPLE_STEP; x <= canvasWidth + GRID_SPACING; x += SAMPLE_STEP) {
-                    addWarpedVertex(x, y);
-                }
-            }
+            drawLines(true, canvasWidth, canvasHeight);
+            drawLines(false, canvasHeight, canvasWidth);
             context!.stroke();
         }
 
+        function drawLines(vertical: boolean, width: number, length: number) {
+            const isWarped = currentPointer.strength > 0.005;
+            for (let offset = -GRID_SPACING; offset <= width + GRID_SPACING; offset += GRID_SPACING) {
+                if (!isWarped) {
+                    context!.moveTo(vertical ? offset : 0, vertical ? 0 : offset);
+                    context!.lineTo(vertical ? offset : length, vertical ? length : offset);
+                    continue;
+                }
+                addWarpedVertex(vertical ? offset : -GRID_SPACING, vertical ? -GRID_SPACING : offset, true);
+                for (let point = -GRID_SPACING + SAMPLE_STEP; point <= length + GRID_SPACING; point += SAMPLE_STEP) {
+                    addWarpedVertex(vertical ? offset : point, vertical ? point : offset);
+                }
+            }
+        }
+
         function animateGrid() {
-            animationFrame = 0;
             currentPointer.x += (targetPointer.x - currentPointer.x) * 0.2;
             currentPointer.y += (targetPointer.y - currentPointer.y) * 0.2;
             currentPointer.strength += (targetPointer.strength - currentPointer.strength) * 0.14;
@@ -80,11 +73,11 @@ export default function WarpGrid() {
                     Math.hypot(targetPointer.x - currentPointer.x, targetPointer.y - currentPointer.y) > 0.5);
             if (!isMoving) Object.assign(currentPointer, targetPointer);
             drawGrid();
-            if (isMoving && !document.hidden) animationFrame = requestAnimationFrame(animateGrid);
+            if (isMoving && !document.hidden) frame.schedule();
         }
 
         function scheduleGridAnimation() {
-            if (!animationFrame && !document.hidden) animationFrame = requestAnimationFrame(animateGrid);
+            if (!document.hidden) frame.schedule();
         }
 
         function updateGridColor() {
@@ -126,11 +119,10 @@ export default function WarpGrid() {
         function resetGrid() {
             targetPointer.strength = 0;
             if (reducedMotion.matches || document.hidden) {
-                cancelAnimationFrame(animationFrame);
-                animationFrame = 0;
+                frame.cancel();
                 currentPointer.strength = 0;
                 drawGrid();
-            } else if (currentPointer.strength > 0.005 || animationFrame) {
+            } else if (currentPointer.strength > 0.005 || frame.pending) {
                 scheduleGridAnimation();
             }
         }
@@ -149,29 +141,24 @@ export default function WarpGrid() {
         sizeObserver.observe(hero);
         const themeObserver = new MutationObserver(updateGridColor);
         themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-        hero.addEventListener('pointermove', handlePointerMove, { passive: true });
-        hero.addEventListener('pointerleave', resetGrid);
-        hero.addEventListener('touchstart', handleTouchMove, { passive: true });
-        hero.addEventListener('touchmove', handleTouchMove, { passive: true });
-        hero.addEventListener('touchend', resetGrid, { passive: true });
-        hero.addEventListener('touchcancel', resetGrid, { passive: true });
-        reducedMotion.addEventListener('change', resetGrid);
-        document.addEventListener('visibilitychange', resetGrid);
+        const listeners = new AbortController();
+        const { signal } = listeners;
+        hero.addEventListener('pointermove', handlePointerMove, { passive: true, signal });
+        hero.addEventListener('pointerleave', resetGrid, { signal });
+        hero.addEventListener('touchstart', handleTouchMove, { passive: true, signal });
+        hero.addEventListener('touchmove', handleTouchMove, { passive: true, signal });
+        hero.addEventListener('touchend', resetGrid, { passive: true, signal });
+        hero.addEventListener('touchcancel', resetGrid, { passive: true, signal });
+        reducedMotion.addEventListener('change', resetGrid, { signal });
+        document.addEventListener('visibilitychange', resetGrid, { signal });
         gridColor = getComputedStyle(hero).getPropertyValue('--grid-line').trim();
         resizeCanvas();
 
         return () => {
-            cancelAnimationFrame(animationFrame);
+            listeners.abort();
+            frame.cancel();
             sizeObserver.disconnect();
             themeObserver.disconnect();
-            hero.removeEventListener('pointermove', handlePointerMove);
-            hero.removeEventListener('pointerleave', resetGrid);
-            hero.removeEventListener('touchstart', handleTouchMove);
-            hero.removeEventListener('touchmove', handleTouchMove);
-            hero.removeEventListener('touchend', resetGrid);
-            hero.removeEventListener('touchcancel', resetGrid);
-            reducedMotion.removeEventListener('change', resetGrid);
-            document.removeEventListener('visibilitychange', resetGrid);
         };
     }, []);
 

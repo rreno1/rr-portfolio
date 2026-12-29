@@ -19,7 +19,7 @@ export default function Contact() {
                 <div className="contact-socials" aria-label="Contact and social profiles">
                     {socialLinks.map(({ label, href, icon: SocialIcon }) =>
                         href ? (
-                            <a key={label} className="contact-social-icon" href={href}
+                            <a key={label} className="center-icon glass-surface contact-social-icon" href={href}
                                 target={href.startsWith('mailto:') ? undefined : '_blank'}
                                 rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                                 aria-label={label === 'Email' ? 'Send me an email' : 'Visit my ' + label + ' profile'}
@@ -27,7 +27,7 @@ export default function Contact() {
                                 <SocialIcon size={23} aria-hidden="true" />
                             </a>
                         ) : (
-                            <span key={label} className="contact-social-icon" role="img"
+                            <span key={label} className="center-icon glass-surface contact-social-icon" role="img"
                                 aria-label={label + ' (currently inactive)'} aria-disabled="true"
                                 title={label + ' — currently inactive'}>
                                 <SocialIcon size={23} aria-hidden="true" />

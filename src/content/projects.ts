@@ -6,7 +6,7 @@ export const projects = [
         description: 'Tabu connects customers, stores and riders in one platform. Customers can order their favorites for pickup or delivery, while stores manage products, orders, promotions, loyalty rewards and business performance.',
         stack: ['Laravel', 'MySQL', 'JavaScript', 'PWA'],
         image: './images/tabu-wordmark.svg',
-        imageAlt: 'Tabu’s orange storefront icon and lowercase wordmark',
+        imageAlt: 'Tabu’s orange storefront icon and navy blue wordmark',
         url: 'https://tabuph.online/',
         status: 'Live',
         note: '',

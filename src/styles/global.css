@@ -149,8 +149,27 @@ img, svg {
     }
 }
 
+/* Shared visual primitives; feature styles override their own spacing and colors. */
+.center-icon {
+    display: grid;
+    place-items: center;
+}
+
+:where(.field-control) {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.field-control:focus-visible, .reviews-search:focus-within, .review-consent input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 /* Shared frosted surfaces across both portfolio pages. */
-.credential-card, .review-card, .review-form, .contact-social-icon, .review-dialog {
+.glass-surface {
     background: var(--surface);
     border: 0;
     border-radius: var(--card-radius);
@@ -158,7 +177,7 @@ img, svg {
 }
 
 @supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
-    .credential-card, .review-card, .review-form, .contact-social-icon, .review-dialog {
+    .glass-surface {
         background: linear-gradient(145deg, var(--glass-highlight), transparent 80%), var(--glass-surface);
         -webkit-backdrop-filter: blur(20px) saturate(125%);
         backdrop-filter: blur(20px) saturate(125%);

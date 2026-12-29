@@ -7,7 +7,7 @@ export default function Credentials() {
         <Section id="credentials" title="Education & credentials">
             <Reveal className="credentials-layout">
                 {credentials.map(credential => (
-                    <article key={credential.title} className={'credential-card ' + credential.kind}>
+                    <article key={credential.title} className={'glass-surface credential-card ' + credential.kind}>
                         <div className="credential-meta">
                             <span>{credential.label}</span>
                             <span>{credential.date}</span>

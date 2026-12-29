@@ -1,3 +1,98 @@
+/* Reviews */
+.review-card {
+    width: min(300px, calc(100vw - 52px));
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.review-card blockquote {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.review-card figcaption {
+    display: grid;
+    gap: 3px;
+    font-size: 14px;
+}
+
+.review-card figcaption span {
+    color: var(--muted);
+}
+
+.review-intro {
+    color: var(--muted);
+    margin: 0 auto 28px;
+}
+
+.review-form {
+    max-width: 620px;
+    margin-inline: auto;
+    padding: clamp(18px, 4vw, 28px);
+    display: grid;
+    gap: 20px;
+    text-align: left;
+}
+
+.review-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.review-form label {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.review-form input:not([type="checkbox"]), .review-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+}
+
+.review-form textarea {
+    resize: vertical;
+}
+
+
+.review-form .review-consent {
+    display: flex;
+    align-items: flex-start;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.review-consent input {
+    margin-top: 4px;
+    accent-color: var(--accent);
+}
+
+.review-form .button {
+    justify-self: center;
+}
+
+.review-note {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .review-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
 .review-more {
     display: flex;
     justify-content: center;
@@ -32,18 +127,13 @@
 
 .reviews-controls { display: flex; gap: 12px; flex-wrap: wrap; }
 .reviews-search, .reviews-controls select {
-    border: 1px solid var(--glass-border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
+    border-color: var(--glass-border);
     min-height: 44px;
-    font: inherit;
     font-size: 14px;
 }
 .reviews-search { flex: 1 1 220px; display: flex; align-items: center; gap: 10px; padding-inline: 12px; color: var(--muted); }
 .reviews-search input { border: 0; background: transparent; font: inherit; color: var(--text); width: 100%; min-width: 0; padding-block: 10px; }
 .reviews-controls select { padding: 10px 12px; }
-.reviews-search:focus-within, .reviews-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .reviews-search input:focus { outline: none; }
 .reviews-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px 22px; }
 .reviews-filters button {
@@ -114,8 +204,6 @@
     grid-column: 2;
     grid-row: 1 / 3;
     align-self: end;
-    display: grid;
-    place-items: center;
     width: 32px;
     height: 32px;
     color: var(--accent);
@@ -190,16 +278,10 @@
 }
 
 .review-dialog-close {
-    display: grid;
-    place-items: center;
     flex: none;
     width: 44px;
     height: 44px;
     margin: -6px -6px 0 0;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
     color: var(--muted);
 }
 
